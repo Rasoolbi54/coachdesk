@@ -12,7 +12,19 @@ const centreFields = {
   subscriptionStatus: true,
   trialEndsAt: true,
   currentPeriodEnd: true,
+  lastActiveAt: true,
 };
+
+const HOUR = 60 * 60 * 1000;
+
+// Remembers when a centre last used the app (for the super-admin panel).
+// Written at most once an hour per centre, and never slows the request.
+function touchCentre(centre) {
+  if (centre.lastActiveAt && Date.now() - centre.lastActiveAt.getTime() < HOUR) return;
+  prisma.centre
+    .update({ where: { id: centre.id }, data: { lastActiveAt: new Date() } })
+    .catch(() => {}); // not important enough to fail anything
+}
 
 async function auth(req, res, next) {
   const header = req.headers.authorization || "";
@@ -37,6 +49,7 @@ async function auth(req, res, next) {
   const { centre, ...rest } = user;
   req.user = rest;
   req.centre = centre;
+  touchCentre(centre);
   next();
 }
 

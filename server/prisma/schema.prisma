@@ -52,6 +52,7 @@ model Centre {
   trialEndsAt            DateTime
   currentPeriodEnd       DateTime? // end of the paid month, when ACTIVE
   razorpaySubscriptionId String? // for automatic billing later
+  lastActiveAt           DateTime? // last time anyone from the centre used the app
   users                  User[]
   batches                Batch[]
   students               Student[]
