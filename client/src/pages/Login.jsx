@@ -33,18 +33,7 @@ export default function Login() {
   }
 
   return (
-    <AuthLayout
-      title="Log in"
-      subtitle="For centre owners, teachers and parents"
-      footer={
-        <>
-          New centre?{' '}
-          <Link to="/register" className="font-medium text-neutral-900 hover:underline">
-            Register here
-          </Link>
-        </>
-      }
-    >
+    <AuthLayout title="Log in" subtitle="For centre owners, teachers and parents">
       <form onSubmit={onSubmit} className="space-y-4">
         <ErrorBox>{error}</ErrorBox>
         <Field label="Email">
@@ -62,6 +51,12 @@ export default function Login() {
         <Button type="submit" loading={loading} className="w-full">
           Log in
         </Button>
+        <p className="text-center text-sm text-neutral-500">
+          New institute?{' '}
+          <Link to="/register" className="font-medium text-neutral-900 hover:underline">
+            Register your centre
+          </Link>
+        </p>
       </form>
 
       {/* Only shown while developing on your computer, never on the live site. */}
