@@ -5,10 +5,11 @@
 //   /register    register a new centre
 //   /app/...     the app itself, only after login. Each page also lists
 //                which roles may open it; others are sent to their own home.
-import { lazy } from 'react'
+import { lazy, Suspense } from 'react'
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import AppLayout from './components/AppLayout'
 import ProtectedRoute from './components/ProtectedRoute'
+import { Loading } from './components/ui'
 import { homePath, useAuth } from './context/AuthContext'
 
 import Landing from './pages/Landing'
@@ -34,6 +35,7 @@ const TestMarks = lazy(() => import('./pages/shared/TestMarks'))
 
 const MyBatches = lazy(() => import('./pages/teacher/MyBatches'))
 const ChildOverview = lazy(() => import('./pages/parent/ChildOverview'))
+const SuperAdmin = lazy(() => import('./pages/superadmin/SuperAdmin'))
 
 const ADMIN = ['ADMIN']
 const STAFF = ['ADMIN', 'TEACHER'] // owner and teachers share some pages
@@ -98,6 +100,18 @@ export default function App() {
 
           <Route path="*" element={<NotFound />} />
         </Route>
+      </Route>
+
+      {/* CoachDesk owner panel (not linked anywhere; the server decides who may see it) */}
+      <Route element={<ProtectedRoute />}>
+        <Route
+          path="/superadmin"
+          element={
+            <Suspense fallback={<Loading />}>
+              <SuperAdmin />
+            </Suspense>
+          }
+        />
       </Route>
 
       {/* Old addresses keep working */}
