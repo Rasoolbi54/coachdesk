@@ -1,10 +1,21 @@
 // One login page for everyone. After login, each role goes to its own home.
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom'
 import { homePath, useAuth } from '../context/AuthContext'
 import { Button, ErrorBox, Field, Input } from '../components/ui'
 import { errorMessage } from '../utils/format'
 import AuthLayout from './AuthLayout'
+
+// Demo logins are shown while developing, and on the live site only when
+// VITE_SHOW_DEMO_LOGINS=true (e.g. so recruiters can try the app).
+const SHOW_DEMO = import.meta.env.DEV || import.meta.env.VITE_SHOW_DEMO_LOGINS === 'true'
+
+const DEMO_ACCOUNTS = [
+  { label: 'Owner', email: 'admin@demo.com' },
+  { label: 'Teacher', email: 'teacher@demo.com' },
+  { label: 'Parent', email: 'parent@demo.com' },
+]
+const DEMO_PASSWORD = 'Demo@1234'
 
 export default function Login() {
   const { user, login } = useAuth()
@@ -13,6 +24,18 @@ export default function Login() {
   const [form, setForm] = useState({ email: '', password: '' })
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)
+  const [slow, setSlow] = useState(false)
+
+  // The free server sleeps when nobody uses it; the first request can take
+  // up to a minute. After 4 seconds, say so instead of looking stuck.
+  useEffect(() => {
+    if (!loading) return
+    const timer = setTimeout(() => setSlow(true), 4000)
+    return () => {
+      clearTimeout(timer)
+      setSlow(false)
+    }
+  }, [loading])
 
   if (user) return <Navigate to={homePath(user.role)} replace />
 
@@ -51,6 +74,9 @@ export default function Login() {
         <Button type="submit" loading={loading} className="w-full">
           Log in
         </Button>
+        {slow && (
+          <p className="text-center text-xs text-neutral-500">Waking up the server. The first login can take up to a minute…</p>
+        )}
         <p className="text-center text-sm text-neutral-500">
           New institute?{' '}
           <Link to="/register" className="font-medium text-neutral-900 hover:underline">
@@ -59,11 +85,22 @@ export default function Login() {
         </p>
       </form>
 
-      {/* Only shown while developing on your computer, never on the live site. */}
-      {import.meta.env.DEV && (
-        <p className="mt-5 rounded-md bg-neutral-50 px-3 py-2 text-xs text-neutral-500">
-          Demo: admin@demo.com, teacher@demo.com or parent@demo.com, password Demo@1234
-        </p>
+      {SHOW_DEMO && (
+        <div className="mt-6 border-t border-neutral-200 pt-4">
+          <p className="text-xs font-medium text-neutral-500">Try the demo (password {DEMO_PASSWORD})</p>
+          <div className="mt-2 grid grid-cols-3 gap-2">
+            {DEMO_ACCOUNTS.map((a) => (
+              <button
+                key={a.email}
+                type="button"
+                onClick={() => setForm({ email: a.email, password: DEMO_PASSWORD })}
+                className="rounded-md border border-neutral-200 px-2 py-1.5 text-xs text-neutral-700 hover:bg-neutral-50"
+              >
+                {a.label}
+              </button>
+            ))}
+          </div>
+        </div>
       )}
     </AuthLayout>
   )

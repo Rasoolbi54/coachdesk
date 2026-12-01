@@ -8,7 +8,17 @@
 //
 // It deletes the old demo centre first, so you can run it as often as you
 // like. Other centres are never touched. All names and numbers are made up.
+//
+// On Render the build runs "node prisma/seed.js --if-enabled": the demo is
+// only (re)created when the env variable SEED_DEMO=true, so it refreshes on
+// every deploy for showing to clients, and never runs by accident.
 require("dotenv").config({ quiet: true });
+
+if (process.argv.includes("--if-enabled") && process.env.SEED_DEMO !== "true") {
+  console.log("Demo seed skipped (set SEED_DEMO=true to load the demo centre).");
+  process.exit(0);
+}
+
 const bcrypt = require("bcryptjs");
 const prisma = require("../src/lib/prisma");
 const { todayISO, currentMonth, toDbDate, lastNDays } = require("../src/utils/dates");
@@ -73,7 +83,10 @@ async function main() {
     data: {
       name: DEMO_CENTRE,
       city: "Koramangala, Bengaluru",
-      trialEndsAt: trialEndDate(), // demo centre starts a fresh 14-day trial
+      // The demo must never become read-only, so it is "paid" for 10 years.
+      subscriptionStatus: "ACTIVE",
+      trialEndsAt: trialEndDate(),
+      currentPeriodEnd: new Date(Date.now() + 10 * 365 * 24 * 60 * 60 * 1000),
       phone: "90000 00000",
       users: { create: { name: "Rajesh Kumar", email: DEMO_ADMIN, phone: "90000 00000", password, role: "ADMIN" } },
     },

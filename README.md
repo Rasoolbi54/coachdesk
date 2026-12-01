@@ -72,9 +72,24 @@ Open http://localhost:5173 and log in with a demo account below.
 | | `JWT_SECRET` | Long random text used to sign login tokens |
 | | `PORT` | API port (default 5000) |
 | | `CLIENT_URL` | Address of the React app; only this site may call the API |
+| | `SUPER_ADMIN_EMAILS` | Emails allowed to open the `/superadmin` panel |
+| | `SEED_DEMO` | `true` = reload the demo centre on every deploy |
 | `client/.env` | `VITE_API_URL` | API address in production (leave empty locally) |
+| | `VITE_SHOW_DEMO_LOGINS` | `true` = show demo logins on the login page |
+| | `VITE_CONTACT_EMAIL` | Contact email in the landing page footer |
+| | `VITE_BILLING_UPI_ID`, `VITE_BILLING_WHATSAPP` | Manual payment details on the Billing page |
 
 `.env` files are never committed; see the `.env.example` files.
+
+## Deployment
+
+| Part | Host | Settings |
+| --- | --- | --- |
+| API | Render (web service, root `server/`) | Build: `npm install && npm run build` · Start: `npm start` · Health check: `/api/health` |
+| App | Vercel (root `client/`, Vite preset) | `vercel.json` sends every address to `index.html`, so refreshing `/app/...` works |
+| Database | Neon, separate `production` branch | Migrations run automatically during the Render build |
+
+`npm run build` on the server runs `prisma generate`, applies new migrations, and reloads the demo centre when `SEED_DEMO=true`. The demo centre never expires and is left out of the super-admin totals.
 
 ## Demo logins
 

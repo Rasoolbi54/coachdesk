@@ -114,7 +114,7 @@ export default function SuperAdmin() {
         <div className="mb-5 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <h1 className="text-2xl font-semibold tracking-tight text-neutral-900">Centres</h1>
-            <p className="mt-1 text-sm text-neutral-500">Every centre using CoachDesk. Your own centre is marked “You” and left out of the totals.</p>
+            <p className="mt-1 text-sm text-neutral-500">Every centre using CoachDesk. Your own centre (“You”) and the demo centre (“Demo”) are left out of the totals.</p>
           </div>
           <Button onClick={() => setCreating(true)}>
             <Icon name="plus" size={14} strokeWidth={2.25} /> Create centre
@@ -183,6 +183,7 @@ export default function SuperAdmin() {
                           <p className="font-semibold text-neutral-900">
                             {c.name}
                             {c.internal && <span className="ml-2 rounded bg-neutral-100 px-1.5 py-0.5 text-[10px] font-medium text-neutral-600">You</span>}
+                            {c.demo && !c.internal && <span className="ml-2 rounded bg-neutral-100 px-1.5 py-0.5 text-[10px] font-medium text-neutral-600">Demo</span>}
                           </p>
                           <p className="text-[11px] text-neutral-500">{c.city || '—'}</p>
                         </td>

@@ -39,6 +39,8 @@ function toRow(c, adminEmails) {
     lastActiveAt: c.lastActiveAt,
     // Your own centre(s): shown, but left out of the totals and revenue.
     internal: c.users.some((u) => adminEmails.includes(u.email.toLowerCase())),
+    // The demo centre (owner on @demo.com) is also left out of the totals.
+    demo: c.users.some((u) => u.email.toLowerCase().endsWith("@demo.com")),
   };
 }
 
@@ -56,7 +58,7 @@ async function listCentres(req, res) {
   const rows = centres.map((c) => toRow(c, adminEmails));
 
   // Totals (real customers only)
-  const customers = rows.filter((r) => !r.internal);
+  const customers = rows.filter((r) => !r.internal && !r.demo);
   const paying = customers.filter((r) => r.status === "ACTIVE" && r.active);
   res.json({
     totals: {
