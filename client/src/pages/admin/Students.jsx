@@ -192,7 +192,7 @@ export default function Students() {
             title={all.length ? 'No students match' : 'No students yet'}
             text={all.length ? 'Try a different search or clear the filters.' : batchList.length ? 'Add your first student to get started.' : 'Create a batch first, then add students to it.'}
             action={
-              !all.length && !batchList.length && <Link to="/admin/batches" className="text-sm font-medium underline">Go to batches</Link>
+              !all.length && !batchList.length && <Link to="/app/batches" className="text-sm font-medium underline">Go to batches</Link>
             }
           />
         ) : (
@@ -214,7 +214,7 @@ export default function Students() {
                   {shown.map((s) => (
                     <tr key={s.id} className="border-b border-neutral-100 last:border-0 hover:bg-neutral-50">
                       <td className="min-w-[150px] px-4 py-3">
-                        <Link to={`/admin/students/${s.id}`} className="font-semibold text-neutral-900 hover:underline">
+                        <Link to={`/app/students/${s.id}`} className="font-semibold text-neutral-900 hover:underline">
                           {s.name}
                         </Link>
                         <p className="whitespace-nowrap text-[11px] text-neutral-500">
@@ -225,7 +225,7 @@ export default function Students() {
                       </td>
                       <td className="hidden whitespace-nowrap px-4 py-3 font-medium text-neutral-900 sm:table-cell">{s.className ? `Class ${s.className}` : '—'}</td>
                       <td className="hidden px-4 py-3 text-neutral-600 md:table-cell">
-                        <Link to={`/admin/batches/${s.batch.id}`} className="hover:text-neutral-900 hover:underline">{s.batch.name}</Link>
+                        <Link to={`/app/batches/${s.batch.id}`} className="hover:text-neutral-900 hover:underline">{s.batch.name}</Link>
                       </td>
                       <td className="hidden px-4 py-3 text-neutral-700 lg:table-cell">{s.parent?.name ?? <span className="text-neutral-400">—</span>}</td>
                       <td className="hidden whitespace-nowrap px-4 py-3 text-neutral-700 sm:table-cell">
@@ -238,7 +238,7 @@ export default function Students() {
                       <td className="px-4 py-3 text-right">
                         <RowMenu
                           items={[
-                            { label: 'View profile', icon: 'user', onClick: () => navigate(`/admin/students/${s.id}`) },
+                            { label: 'View profile', icon: 'user', onClick: () => navigate(`/app/students/${s.id}`) },
                             { label: 'Edit', icon: 'edit', onClick: () => setEditing(s) },
                             s.parent?.phone && { label: 'Call parent', icon: 'phone', href: `tel:${s.parent.phone.replace(/\s/g, '')}` },
                             !s.parent?.phone && s.phone && { label: 'Call student', icon: 'phone', href: `tel:${s.phone.replace(/\s/g, '')}` },

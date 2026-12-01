@@ -30,13 +30,13 @@ export default function MyBatches() {
               <p className="mt-3 text-sm text-neutral-700">{b.studentCount} students</p>
               <div className="mt-4 flex gap-2">
                 <Link
-                  to={`/teacher/attendance?batchId=${b.id}`}
+                  to={`/app/attendance?batchId=${b.id}`}
                   className="inline-flex h-8 items-center rounded-md bg-neutral-900 px-3 text-xs font-medium text-white hover:bg-neutral-800"
                 >
                   Mark attendance
                 </Link>
                 <Link
-                  to={`/teacher/tests?batchId=${b.id}`}
+                  to={`/app/tests?batchId=${b.id}`}
                   className="inline-flex h-8 items-center rounded-md border border-neutral-300 px-3 text-xs font-medium text-neutral-800 hover:bg-neutral-50"
                 >
                   Tests

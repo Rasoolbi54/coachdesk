@@ -3,15 +3,13 @@ import { useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import api from '../../api/axios'
 import useFetch from '../../hooks/useFetch'
-import { useAuth } from '../../context/AuthContext'
 import Modal from '../../components/Modal'
 import { useToast } from '../../components/Toast'
 import { Button, Card, EmptyState, ErrorBox, Field, Input, Loading, PageHeader, Select, Table, Td, Th } from '../../components/ui'
 import { errorMessage, formatDate, todayISO } from '../../utils/format'
 
 export default function Tests() {
-  const { user } = useAuth()
-  const base = user.role === 'ADMIN' ? '/admin' : '/teacher'
+  const base = '/app' // owners and teachers share these pages
   const [params, setParams] = useSearchParams()
   const batchId = params.get('batchId') || ''
   const tests = useFetch(`/tests${batchId ? `?batchId=${batchId}` : ''}`)

@@ -11,22 +11,22 @@ import { Loading } from './ui'
 // Which links each role sees in the sidebar.
 const NAV = {
   ADMIN: [
-    { to: '/admin', label: 'Dashboard', icon: 'dashboard', end: true },
-    { to: '/admin/students', label: 'Students', icon: 'students' },
-    { to: '/admin/batches', label: 'Batches', icon: 'batches' },
-    { to: '/admin/attendance', label: 'Attendance', icon: 'attendance' },
-    { to: '/admin/fees', label: 'Fees', icon: 'fees' },
-    { to: '/admin/tests', label: 'Tests', icon: 'tests' },
-    { to: '/admin/users', label: 'Teachers & parents', icon: 'people' },
+    { to: '/app/dashboard', label: 'Dashboard', icon: 'dashboard', end: true },
+    { to: '/app/students', label: 'Students', icon: 'students' },
+    { to: '/app/batches', label: 'Batches', icon: 'batches' },
+    { to: '/app/attendance', label: 'Attendance', icon: 'attendance' },
+    { to: '/app/fees', label: 'Fees', icon: 'fees' },
+    { to: '/app/tests', label: 'Tests', icon: 'tests' },
+    { to: '/app/users', label: 'Teachers & parents', icon: 'people' },
   ],
   TEACHER: [
-    { to: '/teacher', label: 'My batches', icon: 'batches', end: true },
-    { to: '/teacher/attendance', label: 'Attendance', icon: 'attendance' },
-    { to: '/teacher/tests', label: 'Tests', icon: 'tests' },
+    { to: '/app/my-batches', label: 'My batches', icon: 'batches', end: true },
+    { to: '/app/attendance', label: 'Attendance', icon: 'attendance' },
+    { to: '/app/tests', label: 'Tests', icon: 'tests' },
   ],
-  PARENT: [{ to: '/parent', label: 'My child', icon: 'child', end: true }],
+  PARENT: [{ to: '/app/parent', label: 'My child', icon: 'child', end: true }],
 }
-const BOTTOM_NAV = { ADMIN: [{ to: '/admin/settings', label: 'Settings', icon: 'settings' }] }
+const BOTTOM_NAV = { ADMIN: [{ to: '/app/settings', label: 'Settings', icon: 'settings' }] }
 
 const ROLE_LABEL = { ADMIN: 'Administrator', TEACHER: 'Teacher', PARENT: 'Parent' }
 

@@ -19,7 +19,7 @@ export default function StudentDetail() {
 
   return (
     <>
-      <Link to="/admin/students" className="text-sm text-neutral-500 hover:text-neutral-900">← Students</Link>
+      <Link to="/app/students" className="text-sm text-neutral-500 hover:text-neutral-900">← Students</Link>
       <div className="mt-3">
         <PageHeader
           title={student.name}

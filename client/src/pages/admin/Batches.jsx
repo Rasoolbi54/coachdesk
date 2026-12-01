@@ -156,7 +156,7 @@ function BatchCard({ batch: b, onEdit }) {
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2">
-            <Link to={`/admin/batches/${b.id}`} className="font-semibold text-neutral-900 hover:underline">
+            <Link to={`/app/batches/${b.id}`} className="font-semibold text-neutral-900 hover:underline">
               {b.name}
             </Link>
             {b.subject && (
@@ -203,7 +203,7 @@ function BatchCard({ batch: b, onEdit }) {
         </div>
         <div className="flex shrink-0 gap-2">
           <Link
-            to={`/admin/attendance?batchId=${b.id}`}
+            to={`/app/attendance?batchId=${b.id}`}
             className="inline-flex h-8 items-center gap-1.5 rounded-md border border-neutral-300 bg-white px-3 text-xs font-medium text-neutral-800 hover:bg-neutral-50"
           >
             <Icon name="attendance" size={13} /> View attendance
@@ -285,7 +285,7 @@ function Faculty({ teachers }) {
       <PanelHead title="Faculty deployment" right={`${teachers.length} teachers`} />
       {teachers.length === 0 ? (
         <p className="px-4 py-3 text-xs text-neutral-500">
-          No teachers yet. <Link to="/admin/users" className="underline">Add teachers</Link>
+          No teachers yet. <Link to="/app/users" className="underline">Add teachers</Link>
         </p>
       ) : (
         <ul className="divide-y divide-neutral-100">

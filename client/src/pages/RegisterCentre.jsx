@@ -26,7 +26,7 @@ export default function RegisterCentre() {
     setLoading(true)
     try {
       await registerCentre(form)
-      navigate('/admin', { replace: true })
+      navigate('/app/dashboard', { replace: true })
     } catch (err) {
       setError(errorMessage(err))
       setLoading(false)

@@ -3,7 +3,6 @@ import { useEffect, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import api from '../../api/axios'
 import useFetch from '../../hooks/useFetch'
-import { useAuth } from '../../context/AuthContext'
 import Modal from '../../components/Modal'
 import StatCard from '../../components/StatCard'
 import { useToast } from '../../components/Toast'
@@ -12,8 +11,7 @@ import { errorMessage, formatDate } from '../../utils/format'
 
 export default function TestMarks() {
   const { id } = useParams()
-  const { user } = useAuth()
-  const base = user.role === 'ADMIN' ? '/admin' : '/teacher'
+  const base = '/app' // owners and teachers share these pages
   const navigate = useNavigate()
   const toast = useToast()
   const { data, loading, error, reload } = useFetch(`/tests/${id}`)

@@ -238,7 +238,7 @@ export default function Fees() {
                   {shown.map((f) => (
                     <tr key={f.id} className="border-b border-neutral-100 last:border-0 hover:bg-neutral-50">
                       <td className="min-w-[130px] px-4 py-3">
-                        <Link to={`/admin/students/${f.student.id}`} className="font-semibold text-neutral-900 hover:underline">
+                        <Link to={`/app/students/${f.student.id}`} className="font-semibold text-neutral-900 hover:underline">
                           {f.student.name}
                         </Link>
                         <p className="whitespace-nowrap text-[11px] text-neutral-500">#{roll(f.student.id)}</p>

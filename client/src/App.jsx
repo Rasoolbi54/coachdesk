@@ -1,8 +1,15 @@
 // The map of the app: which page shows for which address, and who may see it.
+//
+//   /            landing page (public)
+//   /login       login for everyone
+//   /register    register a new centre
+//   /app/...     the app itself, only after login. Each page also lists
+//                which roles may open it; others are sent to their own home.
 import { lazy } from 'react'
-import { Route, Routes } from 'react-router-dom'
+import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import AppLayout from './components/AppLayout'
 import ProtectedRoute from './components/ProtectedRoute'
+import { homePath, useAuth } from './context/AuthContext'
 
 import Landing from './pages/Landing'
 import Login from './pages/Login'
@@ -27,6 +34,24 @@ const TestMarks = lazy(() => import('./pages/shared/TestMarks'))
 const MyBatches = lazy(() => import('./pages/teacher/MyBatches'))
 const ChildOverview = lazy(() => import('./pages/parent/ChildOverview'))
 
+const ADMIN = ['ADMIN']
+const STAFF = ['ADMIN', 'TEACHER'] // owner and teachers share some pages
+
+// "/app" on its own: go to the logged-in user's home page.
+function AppHome() {
+  const { user } = useAuth()
+  return <Navigate to={homePath(user.role)} replace />
+}
+
+// Old addresses from before /app existed (e.g. bookmarks):
+// /admin/students -> /app/students, /teacher -> /app/my-batches, /admin -> /app/dashboard
+function OldAddress() {
+  const { pathname, search } = useLocation()
+  const rest = pathname.replace(/^\/(admin|teacher|parent)\/?/, '')
+  const home = { admin: '/app/dashboard', teacher: '/app/my-batches', parent: '/app/parent' }[pathname.split('/')[1]]
+  return <Navigate to={(rest ? `/app/${rest}` : home) + search} replace />
+}
+
 export default function App() {
   return (
     <Routes>
@@ -35,39 +60,48 @@ export default function App() {
       <Route path="/login" element={<Login />} />
       <Route path="/register" element={<RegisterCentre />} />
 
-      {/* Owner (Admin) */}
-      <Route element={<ProtectedRoute roles={['ADMIN']} />}>
-        <Route path="/admin" element={<AppLayout />}>
-          <Route index element={<Dashboard />} />
-          <Route path="students" element={<Students />} />
-          <Route path="students/:id" element={<StudentDetail />} />
-          <Route path="batches" element={<Batches />} />
-          <Route path="batches/:id" element={<BatchDetail />} />
-          <Route path="users" element={<Users />} />
-          <Route path="attendance" element={<Attendance />} />
-          <Route path="fees" element={<Fees />} />
-          <Route path="tests" element={<Tests />} />
-          <Route path="tests/:id" element={<TestMarks />} />
-          <Route path="settings" element={<Settings />} />
+      {/* The app: login required */}
+      <Route path="/app" element={<ProtectedRoute />}>
+        <Route element={<AppLayout />}>
+          <Route index element={<AppHome />} />
+
+          {/* Owner only */}
+          <Route element={<ProtectedRoute roles={ADMIN} />}>
+            <Route path="dashboard" element={<Dashboard />} />
+            <Route path="students" element={<Students />} />
+            <Route path="students/:id" element={<StudentDetail />} />
+            <Route path="batches" element={<Batches />} />
+            <Route path="batches/:id" element={<BatchDetail />} />
+            <Route path="users" element={<Users />} />
+            <Route path="fees" element={<Fees />} />
+            <Route path="settings" element={<Settings />} />
+          </Route>
+
+          {/* Owner and teachers */}
+          <Route element={<ProtectedRoute roles={STAFF} />}>
+            <Route path="attendance" element={<Attendance />} />
+            <Route path="tests" element={<Tests />} />
+            <Route path="tests/:id" element={<TestMarks />} />
+          </Route>
+
+          {/* Teachers only */}
+          <Route element={<ProtectedRoute roles={['TEACHER']} />}>
+            <Route path="my-batches" element={<MyBatches />} />
+          </Route>
+
+          {/* Parents only */}
+          <Route element={<ProtectedRoute roles={['PARENT']} />}>
+            <Route path="parent" element={<ChildOverview />} />
+          </Route>
+
+          <Route path="*" element={<NotFound />} />
         </Route>
       </Route>
 
-      {/* Teacher */}
-      <Route element={<ProtectedRoute roles={['TEACHER']} />}>
-        <Route path="/teacher" element={<AppLayout />}>
-          <Route index element={<MyBatches />} />
-          <Route path="attendance" element={<Attendance />} />
-          <Route path="tests" element={<Tests />} />
-          <Route path="tests/:id" element={<TestMarks />} />
-        </Route>
-      </Route>
-
-      {/* Parent */}
-      <Route element={<ProtectedRoute roles={['PARENT']} />}>
-        <Route path="/parent" element={<AppLayout />}>
-          <Route index element={<ChildOverview />} />
-        </Route>
-      </Route>
+      {/* Old addresses keep working */}
+      <Route path="/admin/*" element={<OldAddress />} />
+      <Route path="/teacher/*" element={<OldAddress />} />
+      <Route path="/parent/*" element={<OldAddress />} />
 
       <Route path="*" element={<NotFound />} />
     </Routes>

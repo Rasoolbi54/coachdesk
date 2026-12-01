@@ -20,7 +20,7 @@ export default function BatchDetail() {
 
   return (
     <>
-      <Link to="/admin/batches" className="text-sm text-neutral-500 hover:text-neutral-900">← Batches</Link>
+      <Link to="/app/batches" className="text-sm text-neutral-500 hover:text-neutral-900">← Batches</Link>
       <div className="mt-3">
         <PageHeader
           title={batch.name}
@@ -30,10 +30,10 @@ export default function BatchDetail() {
           actions={
             <>
               <Button variant="secondary" onClick={() => setEditing(true)}>Edit</Button>
-              <Link to={`/admin/tests?batchId=${batch.id}`} className="inline-flex h-9 items-center rounded-md border border-neutral-300 bg-white px-4 text-sm font-medium text-neutral-800 hover:bg-neutral-50">
+              <Link to={`/app/tests?batchId=${batch.id}`} className="inline-flex h-9 items-center rounded-md border border-neutral-300 bg-white px-4 text-sm font-medium text-neutral-800 hover:bg-neutral-50">
                 Tests
               </Link>
-              <Link to={`/admin/attendance?batchId=${batch.id}`} className="inline-flex h-9 items-center rounded-md bg-neutral-900 px-4 text-sm font-medium text-white hover:bg-neutral-800">
+              <Link to={`/app/attendance?batchId=${batch.id}`} className="inline-flex h-9 items-center rounded-md bg-neutral-900 px-4 text-sm font-medium text-white hover:bg-neutral-800">
                 Mark attendance
               </Link>
             </>
@@ -43,7 +43,7 @@ export default function BatchDetail() {
 
       <Card>
         {batch.students.length === 0 ? (
-          <EmptyState title="No students in this batch" action={<Link to="/admin/students" className="text-sm font-medium underline">Add students</Link>} />
+          <EmptyState title="No students in this batch" action={<Link to="/app/students" className="text-sm font-medium underline">Add students</Link>} />
         ) : (
           <Table>
             <thead>
@@ -58,7 +58,7 @@ export default function BatchDetail() {
               {batch.students.map((s) => (
                 <tr key={s.id} className="hover:bg-neutral-50">
                   <Td>
-                    <Link to={`/admin/students/${s.id}`} className="font-medium text-neutral-900 hover:underline">{s.name}</Link>
+                    <Link to={`/app/students/${s.id}`} className="font-medium text-neutral-900 hover:underline">{s.name}</Link>
                     {s.phone && <p className="text-xs text-neutral-500">{s.phone}</p>}
                   </Td>
                   <Td className="hidden sm:table-cell">{s.parent ? `${s.parent.name}${s.parent.phone ? ` · ${s.parent.phone}` : ''}` : '—'}</Td>
@@ -78,7 +78,7 @@ export default function BatchDetail() {
           onClose={() => setEditing(false)}
           onSaved={(deleted) => {
             setEditing(false)
-            if (deleted) navigate('/admin/batches')
+            if (deleted) navigate('/app/batches')
             else reload()
           }}
         />

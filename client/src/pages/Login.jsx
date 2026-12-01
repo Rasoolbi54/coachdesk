@@ -22,9 +22,10 @@ export default function Login() {
     setLoading(true)
     try {
       const loggedIn = await login(form.email, form.password)
-      // Go back to the page they tried to open, or to their home page.
+      // Go back to the app page they tried to open, or to their home page.
+      // (If that page isn't for their role, the app sends them home anyway.)
       const from = location.state?.from
-      navigate(from && from.startsWith(homePath(loggedIn.role)) ? from : homePath(loggedIn.role), { replace: true })
+      navigate(from?.startsWith('/app/') ? from : homePath(loggedIn.role), { replace: true })
     } catch (err) {
       setError(errorMessage(err))
       setLoading(false)

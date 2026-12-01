@@ -211,7 +211,7 @@ function OverdueCard({ overdue, onPay }) {
                 {overdue.list.map((f) => (
                   <tr key={f.id} className="border-t border-neutral-100">
                     <td className="px-4 py-3">
-                      <Link to={`/admin/students/${f.student.id}`} className="font-medium text-neutral-900 hover:underline">
+                      <Link to={`/app/students/${f.student.id}`} className="font-medium text-neutral-900 hover:underline">
                         {f.student.name}
                       </Link>
                       <p className="text-[11px] text-neutral-500">{monthLabel(f.month)}</p>
@@ -239,7 +239,7 @@ function OverdueCard({ overdue, onPay }) {
             <span className="text-neutral-500">
               Showing {overdue.list.length} of {overdue.count} · {formatMoney(overdue.amount)} in total
             </span>
-            <Link to="/admin/fees?status=OVERDUE" className="inline-flex items-center gap-1 font-medium text-neutral-900 hover:underline">
+            <Link to="/app/fees?status=OVERDUE" className="inline-flex items-center gap-1 font-medium text-neutral-900 hover:underline">
               View all <Icon name="arrowRight" size={13} />
             </Link>
           </div>
@@ -266,7 +266,7 @@ function NeedsAttention({ data }) {
           {data.students.map((s) => (
             <li key={s.id} className="border-t border-neutral-100 px-4 py-3">
               <div className="flex items-baseline justify-between gap-2">
-                <Link to={`/admin/students/${s.id}`} className="truncate text-[13px] font-semibold text-neutral-900 hover:underline">
+                <Link to={`/app/students/${s.id}`} className="truncate text-[13px] font-semibold text-neutral-900 hover:underline">
                   {s.name}
                 </Link>
                 {s.className && <span className="shrink-0 text-[11px] text-neutral-500">Class {s.className}</span>}
@@ -287,7 +287,7 @@ function NeedsAttention({ data }) {
                 ) : (
                   <span className="text-neutral-400">No parent phone</span>
                 )}
-                <Link to={`/admin/students/${s.id}`} className="text-neutral-500 hover:text-neutral-900">
+                <Link to={`/app/students/${s.id}`} className="text-neutral-500 hover:text-neutral-900">
                   View details
                 </Link>
               </div>
@@ -316,7 +316,7 @@ function TodaysBatches({ batches, today }) {
           {batches.map((b) => (
             <Link
               key={b.id}
-              to={`/admin/attendance?batchId=${b.id}`}
+              to={`/app/attendance?batchId=${b.id}`}
               className="block rounded-md border border-neutral-200 px-3 py-2.5 transition-colors hover:border-neutral-300 hover:bg-neutral-50"
             >
               <div className="flex items-center justify-between gap-2 text-[11px]">
@@ -338,7 +338,7 @@ function TodaysBatches({ batches, today }) {
         </div>
       )}
       <Link
-        to="/admin/attendance"
+        to="/app/attendance"
         className="flex items-center justify-center gap-1 border-t border-neutral-100 py-2.5 text-xs text-neutral-500 hover:text-neutral-900"
       >
         Mark attendance <Icon name="arrowRight" size={12} />
