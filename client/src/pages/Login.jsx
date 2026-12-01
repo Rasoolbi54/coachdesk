@@ -66,7 +66,7 @@ export default function Login() {
       {/* Only shown while developing on your computer, never on the live site. */}
       {import.meta.env.DEV && (
         <p className="mt-5 rounded-md bg-neutral-50 px-3 py-2 text-xs text-neutral-500">
-          Demo: admin@demo.com, teacher@demo.com or parent@demo.com, password demo1234
+          Demo: admin@demo.com, teacher@demo.com or parent@demo.com, password Demo@1234
         </p>
       )}
     </AuthLayout>
