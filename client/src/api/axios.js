@@ -25,6 +25,10 @@ api.interceptors.response.use(
       localStorage.removeItem('token')
       window.location.href = '/login'
     }
+    // 402 = the centre's plan has expired: tell the banner to refresh.
+    if (err.response?.status === 402) {
+      window.dispatchEvent(new Event('coachdesk:billing-changed'))
+    }
     return Promise.reject(err)
   },
 )

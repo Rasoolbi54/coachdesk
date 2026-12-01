@@ -5,6 +5,8 @@
 import { Suspense, useState } from 'react'
 import { NavLink, Outlet, useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
+import { BillingProvider } from '../context/BillingContext'
+import PlanBanner from './PlanBanner'
 import Icon from './icons'
 import { Loading } from './ui'
 
@@ -26,7 +28,12 @@ const NAV = {
   ],
   PARENT: [{ to: '/app/parent', label: 'My child', icon: 'child', end: true }],
 }
-const BOTTOM_NAV = { ADMIN: [{ to: '/app/settings', label: 'Settings', icon: 'settings' }] }
+const BOTTOM_NAV = {
+  ADMIN: [
+    { to: '/app/billing', label: 'Billing & plan', icon: 'file' },
+    { to: '/app/settings', label: 'Settings', icon: 'settings' },
+  ],
+}
 
 const ROLE_LABEL = { ADMIN: 'Administrator', TEACHER: 'Teacher', PARENT: 'Parent' }
 
@@ -135,7 +142,16 @@ function TopBar({ onMenu }) {
   )
 }
 
+// The plan status (for the banner) is loaded once for the whole app.
 export default function AppLayout() {
+  return (
+    <BillingProvider>
+      <Layout />
+    </BillingProvider>
+  )
+}
+
+function Layout() {
   const [menuOpen, setMenuOpen] = useState(false)
 
   return (
@@ -157,6 +173,7 @@ export default function AppLayout() {
 
       <div className="lg:pl-56">
         <TopBar onMenu={() => setMenuOpen(true)} />
+        <PlanBanner />
         <main className="px-3 py-5 sm:px-5 lg:py-6">
           <Suspense fallback={<Loading />}>
             <Outlet />

@@ -26,6 +26,7 @@ const BatchDetail = lazy(() => import('./pages/admin/BatchDetail'))
 const Users = lazy(() => import('./pages/admin/Users'))
 const Fees = lazy(() => import('./pages/admin/Fees'))
 const Settings = lazy(() => import('./pages/admin/Settings'))
+const Billing = lazy(() => import('./pages/admin/Billing'))
 
 const Attendance = lazy(() => import('./pages/shared/Attendance'))
 const Tests = lazy(() => import('./pages/shared/Tests'))
@@ -75,6 +76,7 @@ export default function App() {
             <Route path="users" element={<Users />} />
             <Route path="fees" element={<Fees />} />
             <Route path="settings" element={<Settings />} />
+            <Route path="billing" element={<Billing />} />
           </Route>
 
           {/* Owner and teachers */}
