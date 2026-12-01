@@ -2,10 +2,10 @@
 require("dotenv").config(); // loads the values from .env into process.env
 
 const express = require("express");
-const cors = require("cors");
 const prisma = require("./lib/prisma");
 const auth = require("./middleware/auth");
 const errorHandler = require("./middleware/errorHandler");
+const { helmet, corsMiddleware, authLimiter, allowedOrigins } = require("./middleware/security");
 
 if (!process.env.JWT_SECRET) {
   console.error("JWT_SECRET is missing in .env, the server can't create logins.");
@@ -14,23 +14,29 @@ if (!process.env.JWT_SECRET) {
 
 const app = express();
 
-// CLIENT_URL lets only our React app call the API in production.
-// In development it is empty, so any origin is allowed.
-app.use(cors(process.env.CLIENT_URL ? { origin: process.env.CLIENT_URL.split(",") } : {}));
-app.use(express.json()); // lets us read JSON sent in request bodies
+// On Render the app sits behind a proxy; this lets the rate limiter see the
+// visitor's real IP address instead of the proxy's.
+app.set("trust proxy", 1);
+
+app.use(helmet); // safe HTTP headers
+app.use(corsMiddleware); // only CLIENT_URL may call the API from a browser
+app.use(express.json({ limit: "100kb" })); // read JSON bodies (and refuse huge ones)
 
 // Health check: proves the server AND the database both work.
+// (It never shows the real error, which could reveal the database address.)
 app.get("/api/health", async (req, res) => {
   try {
-    const centres = await prisma.centre.count();
-    res.json({ status: "ok", database: "connected", centres });
+    await prisma.$queryRaw`SELECT 1`;
+    res.json({ status: "ok", database: "connected" });
   } catch (err) {
-    res.status(500).json({ status: "error", database: "not connected", message: err.message });
+    console.error("Health check failed:", err.message);
+    res.status(503).json({ status: "error", database: "not connected" });
   }
 });
 
-// Public routes (register, login). /auth/me checks the token by itself.
-app.use("/api/auth", require("./routes/auth"));
+// Public routes (register, login), with a limit on attempts.
+// /auth/me checks the token by itself.
+app.use("/api/auth", authLimiter, require("./routes/auth"));
 
 // Everything below needs a valid login token.
 app.use("/api", auth);
@@ -53,4 +59,7 @@ app.use((req, res) => {
 app.use(errorHandler);
 
 const PORT = process.env.PORT || 5000;
-app.listen(PORT, () => console.log(`Server running on http://localhost:${PORT}`));
+app.listen(PORT, () => {
+  console.log(`Server running on http://localhost:${PORT}`);
+  console.log(`Accepting browser requests from: ${allowedOrigins.join(", ")}`);
+});
