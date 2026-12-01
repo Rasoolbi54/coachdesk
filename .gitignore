@@ -1,0 +1,16 @@
+# Packages (reinstalled with npm install)
+node_modules/
+
+# Secrets - NEVER commit these
+.env
+.env.*
+!.env.example
+
+# Build output
+dist/
+build/
+
+# Logs and editor files
+*.log
+.DS_Store
+.vscode/

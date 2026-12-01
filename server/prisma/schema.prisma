@@ -1,0 +1,134 @@
+// This file describes every table in the CoachDesk database.
+// Prisma reads it and creates the real PostgreSQL tables on Neon.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  ADMIN
+  TEACHER
+  PARENT
+}
+
+enum AttendanceStatus {
+  PRESENT
+  ABSENT
+}
+
+enum FeeStatus {
+  DUE
+  PAID
+}
+
+model Centre {
+  id        Int       @id @default(autoincrement())
+  name      String
+  city      String?
+  phone     String?
+  createdAt DateTime  @default(now())
+  users     User[]
+  batches   Batch[]
+  students  Student[]
+}
+
+model User {
+  id        Int       @id @default(autoincrement())
+  name      String
+  email     String    @unique
+  phone     String?
+  password  String
+  role      Role
+  centreId  Int
+  centre    Centre    @relation(fields: [centreId], references: [id])
+  batches   Batch[]   @relation("TeacherBatches")
+  children  Student[] @relation("ParentStudents")
+  createdAt DateTime  @default(now())
+}
+
+model Batch {
+  id         Int          @id @default(autoincrement())
+  name       String
+  subject    String?
+  timing     String?
+  room       String? // e.g. "Room 1 (Main hall)"
+  capacity   Int? // max students; used for the "32 / 35 enrolled" bar
+  monthlyFee Int
+  centreId   Int
+  centre     Centre       @relation(fields: [centreId], references: [id])
+  teacherId  Int?
+  teacher    User?        @relation("TeacherBatches", fields: [teacherId], references: [id])
+  students   Student[]
+  attendance Attendance[]
+  tests      Test[]
+}
+
+model Student {
+  id         Int          @id @default(autoincrement())
+  name       String
+  className  String?
+  phone      String?
+  joinDate   DateTime     @default(now())
+  active     Boolean      @default(true)
+  centreId   Int
+  centre     Centre       @relation(fields: [centreId], references: [id])
+  batchId    Int
+  batch      Batch        @relation(fields: [batchId], references: [id])
+  parentId   Int?
+  parent     User?        @relation("ParentStudents", fields: [parentId], references: [id])
+  attendance Attendance[]
+  fees       Fee[]
+  marks      Mark[]
+}
+
+model Attendance {
+  id        Int              @id @default(autoincrement())
+  date      DateTime         @db.Date
+  status    AttendanceStatus
+  studentId Int
+  student   Student          @relation(fields: [studentId], references: [id])
+  batchId   Int
+  batch     Batch            @relation(fields: [batchId], references: [id])
+
+  @@unique([studentId, date]) // one attendance per student per day
+}
+
+model Fee {
+  id        Int       @id @default(autoincrement())
+  month     String // "2026-12"
+  amount    Int
+  status    FeeStatus @default(DUE)
+  paidOn    DateTime?
+  mode      String? // CASH, UPI
+  studentId Int
+  student   Student   @relation(fields: [studentId], references: [id])
+
+  @@unique([studentId, month]) // one fee per student per month
+}
+
+model Test {
+  id       Int      @id @default(autoincrement())
+  name     String
+  topic    String? // e.g. "Algebra", used later for weak-topic analytics
+  date     DateTime @db.Date
+  maxMarks Int
+  batchId  Int
+  batch    Batch    @relation(fields: [batchId], references: [id])
+  marks    Mark[]
+}
+
+model Mark {
+  id        Int     @id @default(autoincrement())
+  score     Float
+  testId    Int
+  test      Test    @relation(fields: [testId], references: [id])
+  studentId Int
+  student   Student @relation(fields: [studentId], references: [id])
+
+  @@unique([testId, studentId]) // one mark per student per test
+}
