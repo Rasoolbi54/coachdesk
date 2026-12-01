@@ -1,5 +1,6 @@
 // The Add / Edit student pop-up, used on the Students page.
 import { useState } from 'react'
+import { Link } from 'react-router-dom'
 import api from '../../api/axios'
 import Modal from '../../components/Modal'
 import { useToast } from '../../components/Toast'
@@ -11,6 +12,7 @@ export default function StudentForm({ open, student, batches, parents, onClose, 
   const toast = useToast()
   const [form, setForm] = useState(() => toForm(student, batches))
   const [error, setError] = useState('')
+  const [errorCode, setErrorCode] = useState(null) // PLAN_LIMIT / PLAN_EXPIRED -> show a billing link
   const [saving, setSaving] = useState(false)
 
   const set = (e) => setForm({ ...form, [e.target.name]: e.target.type === 'checkbox' ? e.target.checked : e.target.value })
@@ -19,6 +21,7 @@ export default function StudentForm({ open, student, batches, parents, onClose, 
     e.preventDefault()
     setSaving(true)
     setError('')
+    setErrorCode(null)
     try {
       if (student) await api.put(`/students/${student.id}`, form)
       else await api.post('/students', form)
@@ -26,6 +29,7 @@ export default function StudentForm({ open, student, batches, parents, onClose, 
       onSaved()
     } catch (err) {
       setError(errorMessage(err))
+      setErrorCode(err.response?.data?.code ?? null)
     } finally {
       setSaving(false)
     }
@@ -60,7 +64,14 @@ export default function StudentForm({ open, student, batches, parents, onClose, 
       }
     >
       <form id="student-form" onSubmit={save} className="space-y-4">
-        <ErrorBox>{error}</ErrorBox>
+        <ErrorBox>
+          {error}
+          {(errorCode === 'PLAN_LIMIT' || errorCode === 'PLAN_EXPIRED') && (
+            <Link to="/app/billing" className="ml-1 font-medium underline">
+              {errorCode === 'PLAN_LIMIT' ? 'Upgrade plan' : 'Renew'}
+            </Link>
+          )}
+        </ErrorBox>
         <Field label="Name">
           <Input name="name" required value={form.name} onChange={set} />
         </Field>

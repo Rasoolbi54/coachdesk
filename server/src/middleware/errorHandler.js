@@ -6,7 +6,7 @@ const HttpError = require("../utils/httpError");
 function errorHandler(err, req, res, next) {
   // Errors we threw on purpose, e.g. new HttpError(404, "Student not found")
   if (err instanceof HttpError) {
-    return res.status(err.status).json({ message: err.message });
+    return res.status(err.status).json({ message: err.message, ...(err.code && { code: err.code }) });
   }
 
   // Prisma: a @unique value already exists (e.g. the same email twice)

@@ -4,6 +4,7 @@ const HttpError = require("../utils/httpError");
 const { getBatchForUser, assertUserInCentre } = require("../utils/access");
 const { studentAnalytics } = require("../utils/analytics");
 const { toDbDate, toISODate, isOverdue } = require("../utils/dates");
+const { assertStudentSeat } = require("../utils/plans");
 
 // GET /api/students?search=&batchId=&active=
 async function listStudents(req, res) {
@@ -53,6 +54,8 @@ function toData(data) {
 // POST /api/students
 async function createStudent(req, res) {
   await checkLinks(req);
+  // A new student is active, so they need a free seat on the plan.
+  if (req.data.active !== false) await assertStudentSeat(prisma, req.centre);
   const student = await prisma.student.create({
     data: { ...toData(req.data), centreId: req.user.centreId },
   });
@@ -94,8 +97,10 @@ async function getStudent(req, res) {
 
 // PUT /api/students/:id
 async function updateStudent(req, res) {
-  await findStudent(req);
+  const current = await findStudent(req);
   await checkLinks(req);
+  // Making an inactive student active again also needs a free seat.
+  if (!current.active && req.data.active === true) await assertStudentSeat(prisma, req.centre);
   const student = await prisma.student.update({ where: { id: req.id }, data: toData(req.data) });
   res.json({ student });
 }
