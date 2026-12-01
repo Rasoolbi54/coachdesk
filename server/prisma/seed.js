@@ -12,6 +12,7 @@ require("dotenv").config({ quiet: true });
 const bcrypt = require("bcryptjs");
 const prisma = require("../src/lib/prisma");
 const { todayISO, currentMonth, toDbDate, lastNDays } = require("../src/utils/dates");
+const { trialEndDate } = require("../src/utils/plans");
 
 const DEMO_CENTRE = "Bright Future Academy";
 const DEMO_ADMIN = "admin@demo.com";
@@ -72,6 +73,7 @@ async function main() {
     data: {
       name: DEMO_CENTRE,
       city: "Koramangala, Bengaluru",
+      trialEndsAt: trialEndDate(), // demo centre starts a fresh 14-day trial
       phone: "90000 00000",
       users: { create: { name: "Rajesh Kumar", email: DEMO_ADMIN, phone: "90000 00000", password, role: "ADMIN" } },
     },

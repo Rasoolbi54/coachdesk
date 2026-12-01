@@ -26,15 +26,35 @@ enum FeeStatus {
   PAID
 }
 
+// Where a centre is with its subscription.
+enum SubscriptionStatus {
+  TRIALING // free 14-day trial
+  ACTIVE // paid
+  PAST_DUE // payment failed / late
+  CANCELLED
+}
+
+// Starter: up to 100 students. Growth: up to 300 students.
+enum Plan {
+  STARTER
+  GROWTH
+}
+
 model Centre {
-  id        Int       @id @default(autoincrement())
-  name      String
-  city      String?
-  phone     String?
-  createdAt DateTime  @default(now())
-  users     User[]
-  batches   Batch[]
-  students  Student[]
+  id                     Int                @id @default(autoincrement())
+  name                   String
+  city                   String?
+  phone                  String?
+  createdAt              DateTime           @default(now())
+  // Subscription (the free trial is set when a centre registers)
+  plan                   Plan               @default(STARTER)
+  subscriptionStatus     SubscriptionStatus @default(TRIALING)
+  trialEndsAt            DateTime
+  currentPeriodEnd       DateTime? // end of the paid month, when ACTIVE
+  razorpaySubscriptionId String? // for automatic billing later
+  users                  User[]
+  batches                Batch[]
+  students               Student[]
 }
 
 model User {
