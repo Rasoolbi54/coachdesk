@@ -21,7 +21,7 @@ export default function Dashboard() {
   if (loading && !data) return <Loading />
   if (error) return <ErrorBox>{error}</ErrorBox>
 
-  const { stats, attendanceTrend, overdue, needsAttention, todaysBatches, month, today } = data
+  const { stats, attendanceTrend, overdue, needsAttention, todaysBatches, month, today, setup } = data
   const range = `${formatShortDate(attendanceTrend[0].date)} – ${formatShortDate(today)}`
 
   return (
@@ -47,6 +47,9 @@ export default function Dashboard() {
           </button>
         </div>
       </div>
+
+      {/* First-time setup (hidden once all three steps are done) */}
+      <SetupChecklist setup={setup} />
 
       {/* Key numbers */}
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
@@ -128,6 +131,51 @@ export default function Dashboard() {
         />
       )}
     </>
+  )
+}
+
+// "Get started" card for a new centre: three steps, each a link to the
+// right page. Done steps get a tick. The card disappears when all are done.
+function SetupChecklist({ setup }) {
+  const steps = [
+    { done: setup.hasBatch, label: 'Add your first batch', text: 'Name, timing and monthly fee', to: '/app/batches' },
+    { done: setup.hasStudent, label: 'Add students', text: 'Put each student in a batch', to: '/app/students' },
+    { done: setup.hasAttendance, label: "Mark today's attendance", text: 'Takes about 30 seconds', to: '/app/attendance' },
+  ]
+  const doneCount = steps.filter((s) => s.done).length
+  if (doneCount === steps.length) return null
+
+  return (
+    <Card className="mb-5">
+      <div className="flex items-center justify-between gap-3 border-b border-neutral-200 px-4 py-3">
+        <div>
+          <h2 className="text-sm font-semibold text-neutral-900">Get started with CoachDesk</h2>
+          <p className="text-xs text-neutral-500">Three quick steps to set up your centre</p>
+        </div>
+        <span className="shrink-0 text-xs text-neutral-500">
+          {doneCount} of {steps.length} done
+        </span>
+      </div>
+      <ol className="grid sm:grid-cols-3">
+        {steps.map((s, i) => (
+          <li key={s.label} className="border-b border-neutral-100 last:border-0 sm:border-b-0 sm:border-r sm:last:border-r-0">
+            <Link to={s.to} className="flex items-start gap-3 px-4 py-3.5 transition-colors hover:bg-neutral-50">
+              <span
+                className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border text-[11px] font-medium ${
+                  s.done ? 'border-neutral-900 bg-neutral-900 text-white' : 'border-neutral-300 text-neutral-500'
+                }`}
+              >
+                {s.done ? <Icon name="check" size={12} strokeWidth={2.5} /> : i + 1}
+              </span>
+              <span>
+                <span className={`block text-[13px] font-medium ${s.done ? 'text-neutral-400 line-through' : 'text-neutral-900'}`}>{s.label}</span>
+                <span className="block text-xs text-neutral-500">{s.done ? 'Done' : s.text}</span>
+              </span>
+            </Link>
+          </li>
+        ))}
+      </ol>
+    </Card>
   )
 }
 

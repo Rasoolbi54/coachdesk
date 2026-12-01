@@ -16,7 +16,7 @@ async function getDashboard(req, res) {
   const days = lastNDays(TREND_DAYS);
 
   // Run all the database queries at the same time (faster).
-  const [activeStudents, newThisMonth, batches, todayByBatch, monthFees, recentAttendance, dueFees, attention] =
+  const [activeStudents, newThisMonth, batches, todayByBatch, monthFees, recentAttendance, dueFees, attention, anyAttendance] =
     await Promise.all([
       prisma.student.count({ where: { centreId, active: true } }),
       prisma.student.count({ where: { centreId, active: true, joinDate: { gte: toDbDate(`${month}-01`) } } }),
@@ -43,6 +43,7 @@ async function getDashboard(req, res) {
         include: { student: { select: { id: true, name: true, phone: true, batch: { select: { name: true } } } } },
       }),
       studentsNeedingAttention(centreId),
+      prisma.attendance.findFirst({ where: inCentre, select: { id: true } }), // marked attendance ever?
     ]);
 
   // --- Today's attendance, overall and per batch ---
@@ -102,6 +103,12 @@ async function getDashboard(req, res) {
   res.json({
     today: todayIso,
     month,
+    // First-time setup checklist: which steps the centre has done.
+    setup: {
+      hasBatch: batches.length > 0,
+      hasStudent: activeStudents > 0,
+      hasAttendance: Boolean(anyAttendance),
+    },
     stats: {
       activeStudents,
       newThisMonth,
