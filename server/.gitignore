@@ -1,0 +1,10 @@
+# Packages (reinstalled with npm install)
+node_modules/
+
+# Secrets - never commit these
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
