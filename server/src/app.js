@@ -5,6 +5,7 @@ const express = require("express");
 const prisma = require("./lib/prisma");
 const auth = require("./middleware/auth");
 const errorHandler = require("./middleware/errorHandler");
+const requireActiveSubscription = require("./middleware/subscription");
 const { helmet, corsMiddleware, authLimiter, allowedOrigins } = require("./middleware/security");
 
 if (!process.env.JWT_SECRET) {
@@ -40,6 +41,12 @@ app.use("/api/auth", authLimiter, require("./routes/auth"));
 
 // Everything below needs a valid login token.
 app.use("/api", auth);
+
+// Billing stays usable even when the plan has expired (so they can renew).
+app.use("/api/billing", require("./routes/billing"));
+
+// From here on: read-only when the trial / paid month has ended.
+app.use("/api", requireActiveSubscription);
 app.use("/api/centre", require("./routes/centre"));
 app.use("/api/users", require("./routes/users"));
 app.use("/api/batches", require("./routes/batches"));

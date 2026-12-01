@@ -1,5 +1,6 @@
-// Plans, prices and the free trial, in one place.
-// (Phase 2 uses these for the student limits and the billing page.)
+// Plans, prices, the free trial and "is this centre allowed to work?",
+// in one place. Used by the subscription middleware, the student limit
+// and the billing page.
 
 const TRIAL_DAYS = 14;
 
@@ -8,11 +9,26 @@ const PLANS = {
   GROWTH: { name: "Growth", price: 499, studentLimit: 300 },
 };
 
+const DAY = 24 * 60 * 60 * 1000;
+
 // The date a trial started now would end: today + 14 days.
 function trialEndDate(from = new Date()) {
-  const end = new Date(from);
-  end.setDate(end.getDate() + TRIAL_DAYS);
-  return end;
+  return new Date(from.getTime() + TRIAL_DAYS * DAY);
 }
 
-module.exports = { TRIAL_DAYS, PLANS, trialEndDate };
+// Works out where a centre stands right now.
+//   active:   true = everything works; false = read-only
+//   endsAt:   when the trial / paid month ends (or ended)
+//   daysLeft: whole days until endsAt (0 when expired)
+// Allowed: TRIALING with trialEndsAt in the future,
+//      or  ACTIVE   with currentPeriodEnd in the future.
+function subscriptionState(centre, now = new Date()) {
+  const { subscriptionStatus: status, trialEndsAt, currentPeriodEnd } = centre;
+  const endsAt = status === "ACTIVE" ? currentPeriodEnd : status === "TRIALING" ? trialEndsAt : currentPeriodEnd ?? trialEndsAt;
+  const active =
+    (status === "TRIALING" && trialEndsAt > now) || (status === "ACTIVE" && Boolean(currentPeriodEnd) && currentPeriodEnd > now);
+  const daysLeft = endsAt ? Math.max(0, Math.ceil((endsAt - now) / DAY)) : 0;
+  return { status, active, endsAt, daysLeft };
+}
+
+module.exports = { TRIAL_DAYS, PLANS, trialEndDate, subscriptionState };
