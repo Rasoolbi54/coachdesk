@@ -45,6 +45,9 @@ app.use("/api", auth);
 // Billing stays usable even when the plan has expired (so they can renew).
 app.use("/api/billing", require("./routes/billing"));
 
+// The CoachDesk owner's panel (only SUPER_ADMIN_EMAILS; never read-only).
+app.use("/api/superadmin", require("./routes/superadmin"));
+
 // From here on: read-only when the trial / paid month has ended.
 app.use("/api", requireActiveSubscription);
 app.use("/api/centre", require("./routes/centre"));
