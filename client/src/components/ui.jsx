@@ -1,6 +1,7 @@
 // Small building blocks used on every screen, so the whole app looks the same:
 // buttons, inputs, cards, status dots, empty states and page headers.
 // Style: white surfaces, thin grey borders, near-black text, black buttons.
+import { Children } from 'react'
 
 const cx = (...classes) => classes.filter(Boolean).join(' ')
 
@@ -127,9 +128,16 @@ export function Loading() {
   )
 }
 
+// A red box for an error message. Shows nothing when there is no message
+// (also when it gets several pieces that are all empty, like {error}{link}).
 export function ErrorBox({ children }) {
-  if (!children) return null
-  return <div className="rounded-md border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700">{children}</div>
+  const hasContent = Children.toArray(children).some((c) => c !== '')
+  if (!hasContent) return null
+  return (
+    <div role="alert" className="rounded-md border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700">
+      {children}
+    </div>
+  )
 }
 
 // Shown when a list has nothing in it yet.

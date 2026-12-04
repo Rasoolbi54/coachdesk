@@ -64,14 +64,16 @@ export default function StudentForm({ open, student, batches, parents, onClose, 
       }
     >
       <form id="student-form" onSubmit={save} className="space-y-4">
-        <ErrorBox>
-          {error}
-          {(errorCode === 'PLAN_LIMIT' || errorCode === 'PLAN_EXPIRED') && (
-            <Link to="/app/billing" className="ml-1 font-medium underline">
-              {errorCode === 'PLAN_LIMIT' ? 'Upgrade plan' : 'Renew'}
-            </Link>
-          )}
-        </ErrorBox>
+        {error && (
+          <ErrorBox>
+            {error}
+            {(errorCode === 'PLAN_LIMIT' || errorCode === 'PLAN_EXPIRED') && (
+              <Link to="/app/billing" className="ml-1 font-medium underline">
+                {errorCode === 'PLAN_LIMIT' ? 'Upgrade plan' : 'Renew'}
+              </Link>
+            )}
+          </ErrorBox>
+        )}
         <Field label="Name">
           <Input name="name" required value={form.name} onChange={set} />
         </Field>
