@@ -40,7 +40,7 @@ export default function Landing() {
             <a href="#features" className="hidden rounded-md px-3 py-2 text-sm text-neutral-600 hover:text-neutral-900 sm:block">Features</a>
             <a href="#pricing" className="hidden rounded-md px-3 py-2 text-sm text-neutral-600 hover:text-neutral-900 sm:block">Pricing</a>
             <Link to="/login" className="rounded-md px-3 py-2 text-sm text-neutral-600 hover:text-neutral-900">Login</Link>
-            <Link to="/register" className="rounded-md bg-neutral-900 px-3.5 py-2 text-sm font-medium text-white hover:bg-neutral-800">
+            <Link to="/register" className="rounded-md bg-brand-600 px-3.5 py-2 text-sm font-medium text-white hover:bg-brand-700">
               Start free trial
             </Link>
           </nav>
@@ -50,12 +50,14 @@ export default function Landing() {
       {/* Hero */}
       <section className="mx-auto max-w-6xl px-4 pb-16 pt-16 sm:px-6 sm:pt-24">
         <p className="text-sm font-medium text-neutral-500">For coaching and tuition centres</p>
-        <h1 className="mt-3 max-w-3xl text-4xl font-semibold tracking-tight sm:text-6xl">Run your coaching centre without registers.</h1>
+        <h1 className="mt-3 max-w-3xl text-4xl font-semibold tracking-tight sm:text-6xl">
+          Run your coaching centre <span className="text-brand-600">without registers.</span>
+        </h1>
         <p className="mt-5 max-w-2xl text-lg text-neutral-600">
           Attendance, fees, tests and parent updates in one simple app — plus alerts for what needs your attention today.
         </p>
         <div className="mt-8 flex flex-wrap items-center gap-3">
-          <Link to="/register" className="rounded-md bg-neutral-900 px-5 py-3 text-sm font-medium text-white hover:bg-neutral-800">
+          <Link to="/register" className="rounded-md bg-brand-600 px-5 py-3 text-sm font-medium text-white hover:bg-brand-700">
             Start 14-day free trial
           </Link>
           <span className="text-sm text-neutral-500">No card needed · Set up in 10 minutes</span>
@@ -73,7 +75,7 @@ export default function Landing() {
             {FEATURES.map((f) => (
               <div key={f.title} className="rounded-lg border border-neutral-200 bg-white p-5">
                 <div className="flex items-center justify-between">
-                  <span className="flex h-9 w-9 items-center justify-center rounded-md border border-neutral-200 text-neutral-700">
+                  <span className="flex h-9 w-9 items-center justify-center rounded-md bg-brand-50 text-brand-600">
                     <Icon name={f.icon} size={17} />
                   </span>
                   {f.soon && (
@@ -95,10 +97,10 @@ export default function Landing() {
           <p className="mt-2 text-neutral-600">Every plan includes every feature. Pay monthly, cancel anytime.</p>
           <div className="mt-10 grid max-w-3xl gap-4 md:grid-cols-2">
             {PLANS.map((plan) => (
-              <div key={plan.name} className={`rounded-lg border bg-white p-6 ${plan.highlight ? 'border-neutral-900' : 'border-neutral-200'}`}>
+              <div key={plan.name} className={`rounded-lg border bg-white p-6 ${plan.highlight ? 'border-brand-600' : 'border-neutral-200'}`}>
                 <div className="flex items-center justify-between">
                   <h3 className="font-semibold">{plan.name}</h3>
-                  {plan.highlight && <span className="rounded bg-neutral-900 px-2 py-0.5 text-[11px] font-medium text-white">Popular</span>}
+                  {plan.highlight && <span className="rounded bg-brand-600 px-2 py-0.5 text-[11px] font-medium text-white">Popular</span>}
                 </div>
                 <p className="mt-1 text-sm text-neutral-500">{plan.note}</p>
                 <p className="mt-5 flex items-baseline gap-1">
@@ -117,7 +119,7 @@ export default function Landing() {
                 <Link
                   to="/register"
                   className={`mt-6 block rounded-md px-4 py-2.5 text-center text-sm font-medium ${
-                    plan.highlight ? 'bg-neutral-900 text-white hover:bg-neutral-800' : 'border border-neutral-300 text-neutral-900 hover:bg-neutral-50'
+                    plan.highlight ? 'bg-brand-600 text-white hover:bg-brand-700' : 'border border-neutral-300 text-neutral-900 hover:bg-neutral-50'
                   }`}
                 >
                   Start 14-day free trial

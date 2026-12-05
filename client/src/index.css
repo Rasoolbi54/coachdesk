@@ -1,9 +1,22 @@
 /* Loads Tailwind CSS. */
 @import "tailwindcss";
 
-/* CoachDesk look: calm and neutral (greys and near-black), no bright colours. */
+/* CoachDesk look: calm white and grey surfaces with ONE accent colour,
+   a deep trustworthy blue ("brand"), used for buttons, the active menu item,
+   links, focus outlines, tabs and charts. Change it here to rebrand the app. */
 @theme {
   --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --color-brand-50: #eff5ff;
+  --color-brand-100: #dbe8fe;
+  --color-brand-200: #bfd5fe;
+  --color-brand-300: #93b8fd;
+  --color-brand-400: #6090fa;
+  --color-brand-500: #3b6cf6;
+  --color-brand-600: #2553eb;
+  --color-brand-700: #1d41d8;
+  --color-brand-800: #1e36af;
+  --color-brand-900: #1e318a;
 }
 
 body {

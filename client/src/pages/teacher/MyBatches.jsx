@@ -31,7 +31,7 @@ export default function MyBatches() {
               <div className="mt-4 flex gap-2">
                 <Link
                   to={`/app/attendance?batchId=${b.id}`}
-                  className="inline-flex h-8 items-center rounded-md bg-neutral-900 px-3 text-xs font-medium text-white hover:bg-neutral-800"
+                  className="inline-flex h-8 items-center rounded-md bg-brand-600 px-3 text-xs font-medium text-white hover:bg-brand-700"
                 >
                   Mark attendance
                 </Link>

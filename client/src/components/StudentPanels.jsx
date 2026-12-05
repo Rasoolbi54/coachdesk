@@ -39,7 +39,7 @@ export function TestAnalytics({ analytics }) {
               </div>
               <div className="h-1.5 rounded-full bg-neutral-100">
                 <div
-                  className={`h-1.5 rounded-full ${t.average < 60 ? 'bg-red-400' : 'bg-neutral-800'}`}
+                  className={`h-1.5 rounded-full ${t.average < 60 ? 'bg-red-400' : 'bg-brand-600'}`}
                   style={{ width: `${Math.min(100, t.average)}%` }}
                 />
               </div>

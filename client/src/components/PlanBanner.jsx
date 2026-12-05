@@ -61,7 +61,7 @@ function Action({ to, primary, children }) {
     <Link
       to={to}
       className={`shrink-0 rounded-md px-3 py-1 text-xs font-medium ${
-        primary ? 'bg-neutral-900 text-white hover:bg-neutral-800' : 'border border-neutral-300 text-neutral-800 hover:bg-neutral-50'
+        primary ? 'bg-brand-600 text-white hover:bg-brand-700' : 'border border-neutral-300 text-neutral-800 hover:bg-neutral-50'
       }`}
     >
       {children}

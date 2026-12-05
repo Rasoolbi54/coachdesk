@@ -40,7 +40,7 @@ export default function Dashboard() {
           <button
             onClick={() => setAdmitting(true)}
             disabled={!batches.data?.batches.length}
-            className="inline-flex h-9 items-center gap-1.5 rounded-md bg-neutral-900 px-4 text-[13px] font-medium text-white hover:bg-neutral-800 disabled:bg-neutral-400"
+            className="inline-flex h-9 items-center gap-1.5 rounded-md bg-brand-600 px-4 text-[13px] font-medium text-white hover:bg-brand-700 disabled:bg-neutral-400"
           >
             <Icon name="plus" size={14} strokeWidth={2.25} />
             Quick admission
@@ -54,6 +54,7 @@ export default function Dashboard() {
       {/* Key numbers */}
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard
+          icon="students"
           label="Active students"
           value={stats.activeStudents}
           note={
@@ -69,6 +70,7 @@ export default function Dashboard() {
           side={`${stats.batches} batches`}
         />
         <StatCard
+          icon="attendance"
           label="Attendance today"
           tag={stats.markedToday ? <StatusDot tone="green">Live</StatusDot> : <StatusDot>Not marked</StatusDot>}
           value={stats.todayAttendance === null ? '—' : `${stats.todayAttendance}%`}
@@ -79,12 +81,14 @@ export default function Dashboard() {
           }
         />
         <StatCard
+          icon="fees"
           label="Collected this month"
           tag={<span className="text-[11px] text-neutral-400">{monthLabel(month).replace(/ \d+$/, '')}</span>}
           value={formatMoney(stats.collectedThisMonth)}
           note={stats.collectedPercent === null ? 'No fees created this month' : `${stats.collectedPercent}% of total billed`}
         />
         <StatCard
+          icon="clock"
           label="Pending fees"
           tag={<StatusDot tone="amber">Due</StatusDot>}
           value={formatMoney(stats.pendingThisMonth)}
@@ -162,7 +166,7 @@ function SetupChecklist({ setup }) {
             <Link to={s.to} className="flex items-start gap-3 px-4 py-3.5 transition-colors hover:bg-neutral-50">
               <span
                 className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border text-[11px] font-medium ${
-                  s.done ? 'border-neutral-900 bg-neutral-900 text-white' : 'border-neutral-300 text-neutral-500'
+                  s.done ? 'border-brand-600 bg-brand-600 text-white' : 'border-neutral-300 text-neutral-500'
                 }`}
               >
                 {s.done ? <Icon name="check" size={12} strokeWidth={2.5} /> : i + 1}

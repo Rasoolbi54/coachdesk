@@ -78,7 +78,7 @@ export default function Batches() {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search batch, teacher, room…"
-            className="h-9 w-full rounded-md border border-neutral-200 bg-white pl-8 pr-3 text-[13px] placeholder:text-neutral-400 focus:border-neutral-900 focus:outline-none focus:ring-1 focus:ring-neutral-900 md:w-64"
+            className="h-9 w-full rounded-md border border-neutral-200 bg-white pl-8 pr-3 text-[13px] placeholder:text-neutral-400 focus:border-brand-600 focus:outline-none focus:ring-1 focus:ring-brand-600 md:w-64"
           />
         </label>
       </div>
@@ -138,7 +138,7 @@ function Pill({ active, children, ...props }) {
   return (
     <button
       className={`whitespace-nowrap rounded-md px-3 py-1.5 text-[13px] transition-colors ${
-        active ? 'bg-neutral-900 font-medium text-white' : 'text-neutral-600 hover:bg-neutral-100 hover:text-neutral-900'
+        active ? 'bg-brand-600 font-medium text-white' : 'text-neutral-600 hover:bg-neutral-100 hover:text-neutral-900'
       }`}
       {...props}
     >
@@ -198,7 +198,7 @@ function BatchCard({ batch: b, onEdit }) {
             </span>
           </div>
           <div className="mt-1.5 h-1 rounded-full bg-neutral-100">
-            {b.capacity && <div className={`h-1 rounded-full ${full ? 'bg-red-500' : 'bg-neutral-900'}`} style={{ width: `${Math.min(100, pct)}%` }} />}
+            {b.capacity && <div className={`h-1 rounded-full ${full ? 'bg-red-500' : 'bg-brand-600'}`} style={{ width: `${Math.min(100, pct)}%` }} />}
           </div>
         </div>
         <div className="flex shrink-0 gap-2">
@@ -256,7 +256,7 @@ function Overview({ batches }) {
           {seats > 0 ? (
             <>
               <div className="mt-2 h-1.5 rounded-full bg-neutral-100">
-                <div className="h-1.5 rounded-full bg-neutral-900" style={{ width: `${Math.min(100, occupancy)}%` }} />
+                <div className="h-1.5 rounded-full bg-brand-600" style={{ width: `${Math.min(100, occupancy)}%` }} />
               </div>
               <div className="mt-1.5 flex justify-between text-[11px] text-neutral-500">
                 <span>{occupancy}% occupancy</span>

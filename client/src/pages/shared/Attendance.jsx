@@ -160,7 +160,7 @@ export default function Attendance() {
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
                   placeholder="Filter student…"
-                  className="h-9 w-44 rounded-md border border-neutral-200 bg-neutral-50 pl-8 pr-3 text-[13px] placeholder:text-neutral-400 focus:border-neutral-900 focus:bg-white focus:outline-none focus:ring-1 focus:ring-neutral-900"
+                  className="h-9 w-44 rounded-md border border-neutral-200 bg-neutral-50 pl-8 pr-3 text-[13px] placeholder:text-neutral-400 focus:border-brand-600 focus:bg-white focus:outline-none focus:ring-1 focus:ring-brand-600"
                 />
               </label>
               <Button variant="secondary" onClick={markAll}>

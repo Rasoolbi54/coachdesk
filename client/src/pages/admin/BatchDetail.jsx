@@ -33,7 +33,7 @@ export default function BatchDetail() {
               <Link to={`/app/tests?batchId=${batch.id}`} className="inline-flex h-9 items-center rounded-md border border-neutral-300 bg-white px-4 text-sm font-medium text-neutral-800 hover:bg-neutral-50">
                 Tests
               </Link>
-              <Link to={`/app/attendance?batchId=${batch.id}`} className="inline-flex h-9 items-center rounded-md bg-neutral-900 px-4 text-sm font-medium text-white hover:bg-neutral-800">
+              <Link to={`/app/attendance?batchId=${batch.id}`} className="inline-flex h-9 items-center rounded-md bg-brand-600 px-4 text-sm font-medium text-white hover:bg-brand-700">
                 Mark attendance
               </Link>
             </>

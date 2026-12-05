@@ -6,7 +6,7 @@ import { Children } from 'react'
 const cx = (...classes) => classes.filter(Boolean).join(' ')
 
 const buttonStyles = {
-  primary: 'bg-neutral-900 text-white hover:bg-neutral-800 disabled:bg-neutral-400',
+  primary: 'bg-brand-600 text-white hover:bg-brand-700 disabled:bg-neutral-400',
   secondary: 'border border-neutral-300 bg-white text-neutral-800 hover:bg-neutral-50 disabled:text-neutral-400',
   ghost: 'text-neutral-600 hover:bg-neutral-100 hover:text-neutral-900',
   danger: 'border border-neutral-300 bg-white text-red-600 hover:bg-red-50',
@@ -31,7 +31,7 @@ export function Button({ variant = 'primary', size = 'md', className, loading, c
 }
 
 const fieldStyle =
-  'h-9 w-full rounded-md border border-neutral-300 bg-white px-3 text-sm text-neutral-900 placeholder:text-neutral-400 focus:border-neutral-900 focus:outline-none focus:ring-1 focus:ring-neutral-900 disabled:bg-neutral-50'
+  'h-9 w-full rounded-md border border-neutral-300 bg-white px-3 text-sm text-neutral-900 placeholder:text-neutral-400 focus:border-brand-600 focus:outline-none focus:ring-1 focus:ring-brand-600 disabled:bg-neutral-50'
 
 export function Input({ className, ...props }) {
   return <input className={cx(fieldStyle, className)} {...props} />
@@ -162,7 +162,7 @@ export function Tabs({ tabs, value, onChange }) {
           className={cx(
             '-mb-px whitespace-nowrap border-b-2 pb-2.5 text-sm transition-colors',
             value === t.value
-              ? 'border-neutral-900 font-medium text-neutral-900'
+              ? 'border-brand-600 font-medium text-brand-700'
               : 'border-transparent text-neutral-500 hover:text-neutral-800',
           )}
         >

@@ -106,7 +106,7 @@ export default function StudentForm({ open, student, batches, parents, onClose, 
         </Field>
         {student && (
           <label className="flex items-center gap-2 text-sm text-neutral-700">
-            <input type="checkbox" name="active" checked={form.active} onChange={set} className="h-4 w-4 accent-neutral-900" />
+            <input type="checkbox" name="active" checked={form.active} onChange={set} className="h-4 w-4 accent-brand-600" />
             Active (inactive students are hidden from attendance and new fees)
           </label>
         )}

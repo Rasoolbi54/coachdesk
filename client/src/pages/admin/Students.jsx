@@ -126,10 +126,11 @@ export default function Students() {
 
       {/* Summary numbers */}
       <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
-        <StatCard label="Total enrolled" value={all.length} note="Students" />
-        <StatCard label="Fees cleared" value={paid} note={all.length ? `${Math.round((paid / all.length) * 1000) / 10}% of students` : '—'} />
-        <StatCard label="Pending / due" value={due} note="Current cycle" />
+        <StatCard icon="students" label="Total enrolled" value={all.length} note="Students" />
+        <StatCard icon="checkCircle" label="Fees cleared" value={paid} note={all.length ? `${Math.round((paid / all.length) * 1000) / 10}% of students` : '—'} />
+        <StatCard icon="clock" label="Pending / due" value={due} note="Current cycle" />
         <StatCard
+          icon="alert"
           label="Overdue alerts"
           value={<span className={overdue ? 'text-red-600' : ''}>{overdue}</span>}
           note="Past the 10th of the month"
@@ -145,7 +146,7 @@ export default function Students() {
               value={search}
               onChange={filter(setSearch)}
               placeholder="Search name, roll no. or phone…"
-              className="h-9 w-full rounded-md border border-neutral-200 bg-neutral-50 pl-9 pr-3 text-[13px] placeholder:text-neutral-400 focus:border-neutral-900 focus:bg-white focus:outline-none focus:ring-1 focus:ring-neutral-900"
+              className="h-9 w-full rounded-md border border-neutral-200 bg-neutral-50 pl-9 pr-3 text-[13px] placeholder:text-neutral-400 focus:border-brand-600 focus:bg-white focus:outline-none focus:ring-1 focus:ring-brand-600"
             />
           </label>
           <Select value={className} onChange={filter(setClassName)} className="text-[13px]">

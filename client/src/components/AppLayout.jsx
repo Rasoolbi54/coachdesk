@@ -40,7 +40,7 @@ const ROLE_LABEL = { ADMIN: 'Administrator', TEACHER: 'Teacher', PARENT: 'Parent
 export function Logo() {
   return (
     <span className="flex items-center gap-2 text-[15px] font-semibold tracking-tight text-neutral-900">
-      <span className="flex h-6 w-6 items-center justify-center rounded-md bg-neutral-900">
+      <span className="flex h-6 w-6 items-center justify-center rounded-md bg-brand-600">
         <span className="h-2.5 w-2.5 rounded-[3px] border-2 border-white" />
       </span>
       CoachDesk
@@ -65,7 +65,7 @@ function NavItem({ item, onNavigate }) {
       onClick={onNavigate}
       className={({ isActive }) =>
         `flex items-center gap-2.5 rounded-md px-2.5 py-[7px] text-[13px] transition-colors ${
-          isActive ? 'bg-neutral-100 font-medium text-neutral-900' : 'text-neutral-600 hover:bg-neutral-50 hover:text-neutral-900'
+          isActive ? 'bg-brand-50 font-medium text-brand-700' : 'text-neutral-600 hover:bg-neutral-50 hover:text-neutral-900'
         }`
       }
     >
@@ -134,7 +134,7 @@ function TopBar({ onMenu }) {
           <p className="text-[13px] font-medium leading-tight text-neutral-900">{user.name}</p>
           <p className="text-[11px] leading-tight text-neutral-500">{ROLE_LABEL[user.role]}</p>
         </div>
-        <span className="flex h-8 w-8 items-center justify-center rounded-full bg-neutral-900 text-[11px] font-semibold text-white">
+        <span className="flex h-8 w-8 items-center justify-center rounded-full bg-brand-600 text-[11px] font-semibold text-white">
           {initials(user.name)}
         </span>
       </div>

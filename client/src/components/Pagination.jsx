@@ -43,7 +43,7 @@ export default function Pagination({ page, pageSize, total, onChange, noun = 'it
               <button
                 key={p}
                 onClick={() => onChange(p)}
-                className={`${btn} ${p === page ? 'bg-neutral-900 font-medium text-white' : 'border border-neutral-200 text-neutral-700 hover:bg-neutral-50'}`}
+                className={`${btn} ${p === page ? 'bg-brand-600 font-medium text-white' : 'border border-neutral-200 text-neutral-700 hover:bg-neutral-50'}`}
               >
                 {p}
               </button>

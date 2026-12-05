@@ -68,7 +68,7 @@ export default function Billing() {
             {billing.studentCount} <span className="text-sm font-normal text-neutral-500">/ {billing.studentLimit} active</span>
           </p>
           <div className="mt-2 h-1.5 rounded-full bg-neutral-100">
-            <div className={`h-1.5 rounded-full ${usage >= 90 ? 'bg-red-500' : 'bg-neutral-900'}`} style={{ width: `${Math.min(100, usage)}%` }} />
+            <div className={`h-1.5 rounded-full ${usage >= 90 ? 'bg-red-500' : 'bg-brand-600'}`} style={{ width: `${Math.min(100, usage)}%` }} />
           </div>
           <p className="mt-1 text-[11px] text-neutral-500">{usage}% of your plan’s limit</p>
         </div>
@@ -81,10 +81,10 @@ export default function Billing() {
           const current = plan.id === billing.plan
           const tooSmall = billing.studentCount > plan.studentLimit
           return (
-            <Card key={plan.id} className={`flex flex-col p-5 ${current ? 'border-neutral-900' : ''}`}>
+            <Card key={plan.id} className={`flex flex-col p-5 ${current ? 'border-brand-600' : ''}`}>
               <div className="flex items-center justify-between">
                 <h3 className="font-semibold text-neutral-900">{plan.name}</h3>
-                {current && <span className="rounded bg-neutral-900 px-2 py-0.5 text-[11px] font-medium text-white">Current plan</span>}
+                {current && <span className="rounded bg-brand-600 px-2 py-0.5 text-[11px] font-medium text-white">Current plan</span>}
               </div>
               <p className="mt-3 flex items-baseline gap-1">
                 <span className="text-3xl font-semibold tracking-tight text-neutral-900">{formatMoney(plan.price)}</span>
@@ -163,7 +163,7 @@ function PayModal({ plan, onClose }) {
               href={whatsappLink}
               target="_blank"
               rel="noreferrer"
-              className="mt-2 inline-flex h-9 items-center gap-2 rounded-md bg-neutral-900 px-4 text-[13px] font-medium text-white hover:bg-neutral-800"
+              className="mt-2 inline-flex h-9 items-center gap-2 rounded-md bg-brand-600 px-4 text-[13px] font-medium text-white hover:bg-brand-700"
             >
               <Icon name="phone" size={14} /> Send on WhatsApp
             </a>

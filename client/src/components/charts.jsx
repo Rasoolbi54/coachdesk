@@ -28,10 +28,10 @@ export function AttendanceTrendChart({ data, average }) {
           dataKey="percent"
           connectNulls
           isAnimationActive={false}
-          stroke="#171717"
+          stroke="#2553eb"
           strokeWidth={1.75}
-          dot={(p) => (p.payload.date === last?.date ? <circle key="last" cx={p.cx} cy={p.cy} r={3.5} fill="#171717" /> : <g key={p.index} />)}
-          activeDot={{ r: 4, fill: '#171717' }}
+          dot={(p) => (p.payload.date === last?.date ? <circle key="last" cx={p.cx} cy={p.cy} r={3.5} fill="#2553eb" /> : <g key={p.index} />)}
+          activeDot={{ r: 4, fill: '#2553eb' }}
         />
       </LineChart>
     </ResponsiveContainer>
@@ -52,7 +52,7 @@ export function ScoreTrendChart({ data }) {
           formatter={(v) => [`${v}%`, 'Score']}
           labelFormatter={(_, p) => (p?.[0] ? `${p[0].payload.name}` : '')}
         />
-        <Line type="monotone" isAnimationActive={false} dataKey="percent" stroke="#171717" strokeWidth={2} dot={{ r: 3, fill: '#171717' }} />
+        <Line type="monotone" isAnimationActive={false} dataKey="percent" stroke="#2553eb" strokeWidth={2} dot={{ r: 3, fill: '#2553eb' }} />
       </LineChart>
     </ResponsiveContainer>
   )

@@ -13,7 +13,7 @@ This file lists everything still to build, in order. Work on one phase at a time
 - **Multi-tenant safety:** every query on centre data MUST be filtered by the logged-in user's centreId. Never trust a centreId sent from the frontend.
 - **Secrets:** never commit `.env`. Keep `server/.env.example` and `client/.env.example` up to date with variable names only (no values).
 - **Database changes:** edit `prisma/schema.prisma`, then run `npx prisma migrate dev --name <short_name>`. Never edit the database by hand. Never run `migrate reset` without asking me.
-- **Design:** follow the existing monochrome design system — white / #FAFAFA surfaces, 1px #E5E5E5 borders, near-black #0A0A0A text, grey #737373 secondary text, solid black primary buttons, Inter font, 8px radius. No purple, no gradients, no emojis. Status = small muted dot + text (green Paid/Present, red Due/Absent, amber Overdue).
+- **Design:** clean white / #FAFAFA surfaces, 1px #E5E5E5 borders, near-black #0A0A0A text, grey #737373 secondary text, Inter font, 8px radius, with ONE accent colour: brand blue #2553EB (Tailwind `brand-*`, defined in `client/src/index.css`) for primary buttons, the active menu item, links, focus outlines, tabs, icon badges and charts. No purple, no gradients, no emojis. Status = small muted dot + text (green Paid/Present, red Due/Absent, amber Overdue).
 - **Validation:** validate request bodies on the backend (use zod). Return clear error messages.
 - **Explain as you go:** after each task, explain in simple words which files you created or changed and why. I want to understand the code for interviews.
 - **Stop after each phase** and give me a short checklist to test it manually. Do not start the next phase until I say so.

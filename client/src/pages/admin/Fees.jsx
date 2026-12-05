@@ -134,7 +134,7 @@ export default function Fees() {
             value={formatMoney(billed)}
             note={`${s.counts.total} fee records for ${monthLabel(month)}`}
             bar={billed ? 100 : 0}
-            barColor="bg-neutral-900"
+            barColor="bg-brand-600"
           />
           <BigStat
             label="Collected to date"
@@ -193,7 +193,7 @@ export default function Fees() {
                   setPage(1)
                 }}
                 placeholder="Search student name or roll #…"
-                className="h-9 w-full rounded-md border border-neutral-200 bg-neutral-50 pl-8 pr-3 text-[13px] placeholder:text-neutral-400 focus:border-neutral-900 focus:bg-white focus:outline-none focus:ring-1 focus:ring-neutral-900 lg:w-64"
+                className="h-9 w-full rounded-md border border-neutral-200 bg-neutral-50 pl-8 pr-3 text-[13px] placeholder:text-neutral-400 focus:border-brand-600 focus:bg-white focus:outline-none focus:ring-1 focus:ring-brand-600 lg:w-64"
               />
             </label>
             <Button variant="secondary" onClick={exportCsv} disabled={!filtered.length}>
@@ -273,7 +273,7 @@ export default function Fees() {
                         ) : (
                           <button
                             onClick={() => setPaying(f)}
-                            className="rounded-md bg-neutral-900 px-2.5 py-1 text-xs font-medium text-white hover:bg-neutral-800"
+                            className="rounded-md bg-brand-600 px-2.5 py-1 text-xs font-medium text-white hover:bg-brand-700"
                           >
                             Mark paid
                           </button>
