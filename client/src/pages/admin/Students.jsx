@@ -12,6 +12,7 @@ import RowMenu from '../../components/RowMenu'
 import Icon from '../../components/icons'
 import { Button, Card, EmptyState, ErrorBox, FeeStatus, Loading, Select, StatusDot } from '../../components/ui'
 import StudentForm from './StudentForm'
+import Avatar from '../../components/Avatar'
 import { downloadCsv } from '../../utils/csv'
 import { formatMoney, rollNo, todayISO } from '../../utils/format'
 
@@ -127,10 +128,11 @@ export default function Students() {
       {/* Summary numbers */}
       <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
         <StatCard icon="students" label="Total enrolled" value={all.length} note="Students" />
-        <StatCard icon="checkCircle" label="Fees cleared" value={paid} note={all.length ? `${Math.round((paid / all.length) * 1000) / 10}% of students` : '—'} />
-        <StatCard icon="clock" label="Pending / due" value={due} note="Current cycle" />
+        <StatCard icon="checkCircle" tone="green" label="Fees cleared" value={paid} note={all.length ? `${Math.round((paid / all.length) * 1000) / 10}% of students` : '—'} />
+        <StatCard icon="clock" tone="amber" label="Pending / due" value={due} note="Current cycle" />
         <StatCard
           icon="alert"
+          tone="red"
           label="Overdue alerts"
           value={<span className={overdue ? 'text-red-600' : ''}>{overdue}</span>}
           note="Past the 10th of the month"
@@ -214,7 +216,10 @@ export default function Students() {
                 <tbody>
                   {shown.map((s) => (
                     <tr key={s.id} className="border-b border-neutral-100 last:border-0 hover:bg-neutral-50">
-                      <td className="min-w-[150px] px-4 py-3">
+                      <td className="min-w-[190px] px-4 py-3">
+                        <div className="flex items-center gap-3">
+                          <Avatar name={s.name} />
+                          <div className="min-w-0">
                         <Link to={`/app/students/${s.id}`} className="font-semibold text-neutral-900 hover:underline">
                           {s.name}
                         </Link>
@@ -223,6 +228,8 @@ export default function Students() {
                           Roll #{roll(s.id)}
                           {!s.active && <span className="ml-2"><StatusDot>Inactive</StatusDot></span>}
                         </p>
+                      </div>
+                        </div>
                       </td>
                       <td className="hidden whitespace-nowrap px-4 py-3 font-medium text-neutral-900 sm:table-cell">{s.className ? `Class ${s.className}` : '—'}</td>
                       <td className="hidden px-4 py-3 text-neutral-600 md:table-cell">

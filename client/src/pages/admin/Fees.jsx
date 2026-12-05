@@ -8,6 +8,7 @@ import { useAuth } from '../../context/AuthContext'
 import PayFeeModal from '../../components/PayFeeModal'
 import ReceiptModal from '../../components/ReceiptModal'
 import Pagination from '../../components/Pagination'
+import Avatar from '../../components/Avatar'
 import Icon from '../../components/icons'
 import { useToast } from '../../components/Toast'
 import { Button, Card, EmptyState, ErrorBox, FeeStatus, Loading } from '../../components/ui'
@@ -237,11 +238,16 @@ export default function Fees() {
                 <tbody>
                   {shown.map((f) => (
                     <tr key={f.id} className="border-b border-neutral-100 last:border-0 hover:bg-neutral-50">
-                      <td className="min-w-[130px] px-4 py-3">
+                      <td className="min-w-[170px] px-4 py-3">
+                        <div className="flex items-center gap-3">
+                          <span className="hidden sm:block"><Avatar name={f.student.name} /></span>
+                          <div className="min-w-0">
                         <Link to={`/app/students/${f.student.id}`} className="font-semibold text-neutral-900 hover:underline">
                           {f.student.name}
                         </Link>
                         <p className="whitespace-nowrap text-[11px] text-neutral-500">#{roll(f.student.id)}</p>
+                      </div>
+                        </div>
                       </td>
                       <td className="hidden px-4 py-3 text-neutral-700 md:table-cell">{f.student.batch.name}</td>
                       <td className="whitespace-nowrap px-4 py-3 text-right font-semibold text-neutral-900">

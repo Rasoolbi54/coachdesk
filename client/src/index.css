@@ -17,10 +17,23 @@
   --color-brand-700: #1d41d8;
   --color-brand-800: #1e36af;
   --color-brand-900: #1e318a;
+  --color-brand-950: #0e1630; /* deep navy: the sidebar */
+
+  /* Page background: a soft cool grey so white cards stand out */
+  --color-canvas: #f4f6fa;
+
+  /* Soft shadow for cards ("shadow-card") and a stronger one on hover */
+  --shadow-card: 0 1px 2px rgb(16 24 40 / 0.04), 0 1px 3px rgb(16 24 40 / 0.06);
+  --shadow-card-hover: 0 4px 12px rgb(16 24 40 / 0.08);
 }
 
 body {
-  @apply bg-neutral-50 text-neutral-900 antialiased;
+  @apply bg-canvas text-neutral-900 antialiased;
+}
+
+/* Every table: a light tinted header row */
+thead tr {
+  @apply bg-slate-50/80;
 }
 
 /* Printing only one part of the page (see utils/print.js):

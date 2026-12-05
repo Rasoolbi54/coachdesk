@@ -1,5 +1,5 @@
 // The charts in the app, drawn with Recharts in calm greys.
-import { CartesianGrid, Line, LineChart, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
+import { Area, AreaChart, CartesianGrid, Line, LineChart, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 import { formatShortDate } from '../utils/format'
 
 const axis = { fontSize: 11, fill: '#737373' } // neutral-500
@@ -15,7 +15,7 @@ export function AttendanceTrendChart({ data, average }) {
 
   return (
     <ResponsiveContainer width="100%" height={230}>
-      <LineChart data={rows} margin={{ top: 10, right: 12, left: 4, bottom: 0 }}>
+      <AreaChart data={rows} margin={{ top: 10, right: 12, left: 4, bottom: 0 }}>
         <CartesianGrid vertical={false} stroke="#f0f0f0" />
         <XAxis dataKey="label" tick={axis} tickLine={false} axisLine={false} interval={6} />
         <YAxis domain={[min, 100]} tick={axis} tickLine={false} axisLine={false} tickFormatter={(v) => `${v}%`} width={40} />
@@ -23,8 +23,10 @@ export function AttendanceTrendChart({ data, average }) {
           <ReferenceLine y={average} stroke="#a3a3a3" strokeDasharray="3 3" label={{ value: 'avg', position: 'insideTopLeft', fontSize: 10, fill: '#a3a3a3' }} />
         )}
         <Tooltip contentStyle={tooltipStyle} formatter={(v) => [`${v}%`, 'Attendance']} />
-        <Line
-          type="linear"
+        <Area
+          type="monotone"
+          fill="#2553eb"
+          fillOpacity={0.1}
           dataKey="percent"
           connectNulls
           isAnimationActive={false}
@@ -33,7 +35,7 @@ export function AttendanceTrendChart({ data, average }) {
           dot={(p) => (p.payload.date === last?.date ? <circle key="last" cx={p.cx} cy={p.cy} r={3.5} fill="#2553eb" /> : <g key={p.index} />)}
           activeDot={{ r: 4, fill: '#2553eb' }}
         />
-      </LineChart>
+      </AreaChart>
     </ResponsiveContainer>
   )
 }

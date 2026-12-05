@@ -1,6 +1,8 @@
 // Owner's home ("Overview"): key numbers, attendance trend, overdue fees,
 // students who need attention, and today's batches.
 import { useState } from 'react'
+import { useAuth } from '../../context/AuthContext'
+import Avatar from '../../components/Avatar'
 import { Link } from 'react-router-dom'
 import useFetch from '../../hooks/useFetch'
 import StatCard from '../../components/StatCard'
@@ -26,27 +28,16 @@ export default function Dashboard() {
 
   return (
     <>
-      {/* Title row */}
-      <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <h1 className="text-2xl font-semibold tracking-tight text-neutral-900">Overview</h1>
-          <p className="mt-1 text-sm text-neutral-500">Daily operations and centre performance</p>
-        </div>
-        <div className="flex flex-wrap gap-2">
-          <span className="inline-flex h-9 items-center gap-2 rounded-md border border-neutral-200 bg-white px-3 text-[13px] text-neutral-700">
-            <Icon name="calendar" size={14} className="text-neutral-500" />
-            Last 30 days: {range}
-          </span>
-          <button
-            onClick={() => setAdmitting(true)}
-            disabled={!batches.data?.batches.length}
-            className="inline-flex h-9 items-center gap-1.5 rounded-md bg-brand-600 px-4 text-[13px] font-medium text-white hover:bg-brand-700 disabled:bg-neutral-400"
-          >
-            <Icon name="plus" size={14} strokeWidth={2.25} />
-            Quick admission
-          </button>
-        </div>
-      </div>
+      {/* Welcome banner */}
+      <WelcomeBanner
+        today={today}
+        range={range}
+        attention={needsAttention.count}
+        unmarked={todaysBatches.filter((b) => !b.marked).length}
+        pending={stats.pendingThisMonth}
+        canAdmit={Boolean(batches.data?.batches.length)}
+        onAdmit={() => setAdmitting(true)}
+      />
 
       {/* First-time setup (hidden once all three steps are done) */}
       <SetupChecklist setup={setup} />
@@ -71,6 +62,7 @@ export default function Dashboard() {
         />
         <StatCard
           icon="attendance"
+          tone="green"
           label="Attendance today"
           tag={stats.markedToday ? <StatusDot tone="green">Live</StatusDot> : <StatusDot>Not marked</StatusDot>}
           value={stats.todayAttendance === null ? '—' : `${stats.todayAttendance}%`}
@@ -82,6 +74,7 @@ export default function Dashboard() {
         />
         <StatCard
           icon="fees"
+          tone="green"
           label="Collected this month"
           tag={<span className="text-[11px] text-neutral-400">{monthLabel(month).replace(/ \d+$/, '')}</span>}
           value={formatMoney(stats.collectedThisMonth)}
@@ -89,6 +82,7 @@ export default function Dashboard() {
         />
         <StatCard
           icon="clock"
+          tone="amber"
           label="Pending fees"
           tag={<StatusDot tone="amber">Due</StatusDot>}
           value={formatMoney(stats.pendingThisMonth)}
@@ -183,6 +177,60 @@ function SetupChecklist({ setup }) {
   )
 }
 
+// Big blue banner at the top: greeting, today's date, a one-line summary of
+// what needs doing today, and the two most common actions.
+function WelcomeBanner({ today, range, attention, unmarked, pending, canAdmit, onAdmit }) {
+  const { user } = useAuth()
+  const hour = new Date().getHours()
+  const greeting = hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening'
+  const dateText = new Date(`${today}T00:00:00`).toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long' })
+
+  // "15 students need attention · 2 batches not marked · ₹42,200 pending"
+  const todo = [
+    attention > 0 && `${attention} ${attention === 1 ? 'student needs' : 'students need'} attention`,
+    unmarked > 0 && `${unmarked} ${unmarked === 1 ? 'batch' : 'batches'} not marked yet`,
+    pending > 0 && `${formatMoney(pending)} still to collect`,
+  ].filter(Boolean)
+
+  return (
+    <div className="relative mb-6 overflow-hidden rounded-2xl bg-brand-600 px-6 py-6 text-white shadow-card sm:px-8 sm:py-7">
+      {/* soft decorative circles (flat colour, no gradient) */}
+      <span className="pointer-events-none absolute -right-10 -top-16 h-56 w-56 rounded-full bg-white/10" />
+      <span className="pointer-events-none absolute -bottom-20 right-32 h-44 w-44 rounded-full bg-white/5" />
+
+      <div className="relative flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+        <div>
+          <p className="text-sm font-medium text-brand-100">{dateText}</p>
+          <h1 className="mt-1 text-2xl font-bold tracking-tight sm:text-[28px]">
+            {greeting}, {user.name.split(' ')[0]}
+          </h1>
+          <p className="mt-2 max-w-2xl text-[15px] text-brand-50">
+            {todo.length ? `Today: ${todo.join(' · ')}.` : 'Everything is up to date. Nice work!'}
+          </p>
+          <p className="mt-3 inline-flex items-center gap-1.5 text-xs text-brand-100">
+            <Icon name="calendar" size={13} /> Showing the last 30 days: {range}
+          </p>
+        </div>
+        <div className="flex flex-wrap gap-2">
+          <Link
+            to="/app/attendance"
+            className="inline-flex h-10 items-center gap-2 rounded-lg bg-white px-4 text-sm font-semibold text-brand-700 shadow-sm hover:bg-brand-50"
+          >
+            <Icon name="attendance" size={15} /> Mark attendance
+          </Link>
+          <button
+            onClick={onAdmit}
+            disabled={!canAdmit}
+            className="inline-flex h-10 items-center gap-2 rounded-lg border border-white/30 bg-white/10 px-4 text-sm font-semibold text-white hover:bg-white/20 disabled:opacity-50"
+          >
+            <Icon name="plus" size={15} strokeWidth={2.25} /> Quick admission
+          </button>
+        </div>
+      </div>
+    </div>
+  )
+}
+
 // Card header used by every card on this page.
 function CardHead({ title, subtitle, right }) {
   return (
@@ -261,12 +309,17 @@ function OverdueCard({ overdue, onPay }) {
               </thead>
               <tbody>
                 {overdue.list.map((f) => (
-                  <tr key={f.id} className="border-t border-neutral-100">
+                  <tr key={f.id} className="border-t border-neutral-100 hover:bg-slate-50/60">
                     <td className="px-4 py-3">
-                      <Link to={`/app/students/${f.student.id}`} className="font-medium text-neutral-900 hover:underline">
-                        {f.student.name}
-                      </Link>
-                      <p className="text-[11px] text-neutral-500">{monthLabel(f.month)}</p>
+                      <div className="flex items-center gap-3">
+                        <Avatar name={f.student.name} />
+                        <div className="min-w-0">
+                          <Link to={`/app/students/${f.student.id}`} className="font-medium text-neutral-900 hover:underline">
+                            {f.student.name}
+                          </Link>
+                          <p className="text-[11px] text-neutral-500">{monthLabel(f.month)}</p>
+                        </div>
+                      </div>
                     </td>
                     <td className="hidden px-4 py-3 text-neutral-600 md:table-cell">{f.batch}</td>
                     <td className="px-4 py-3 font-medium text-neutral-900">{formatMoney(f.amount)}</td>
@@ -317,11 +370,14 @@ function NeedsAttention({ data }) {
         <ul className="mt-3">
           {data.students.map((s) => (
             <li key={s.id} className="border-t border-neutral-100 px-4 py-3">
-              <div className="flex items-baseline justify-between gap-2">
-                <Link to={`/app/students/${s.id}`} className="truncate text-[13px] font-semibold text-neutral-900 hover:underline">
-                  {s.name}
-                </Link>
-                {s.className && <span className="shrink-0 text-[11px] text-neutral-500">Class {s.className}</span>}
+              <div className="flex items-center justify-between gap-2">
+                <div className="flex min-w-0 items-center gap-2.5">
+                  <Avatar name={s.name} size="sm" />
+                  <Link to={`/app/students/${s.id}`} className="truncate text-[13px] font-semibold text-neutral-900 hover:underline">
+                    {s.name}
+                  </Link>
+                </div>
+                {s.className && <span className="shrink-0 rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-medium text-slate-600">Class {s.className}</span>}
               </div>
               <ul className="mt-1.5 space-y-1">
                 {s.reasons.map((r) => (

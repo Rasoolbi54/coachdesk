@@ -8,6 +8,7 @@ import useFetch from '../../hooks/useFetch'
 import { useAuth } from '../../context/AuthContext'
 import { useToast } from '../../components/Toast'
 import Icon from '../../components/icons'
+import Avatar from '../../components/Avatar'
 import { Button, Card, EmptyState, ErrorBox, Loading, Select, StatusDot } from '../../components/ui'
 import { errorMessage, rollNo, todayISO } from '../../utils/format'
 
@@ -17,8 +18,6 @@ function dateLabel(iso) {
   return iso === todayISO() ? `Today, ${text.replace(',', '')}` : text.replace(',', '')
 }
 
-// "Aarav Sharma" -> "AS"
-const initials = (name) => name.split(' ').filter(Boolean).slice(0, 2).map((w) => w[0].toUpperCase()).join('')
 
 export default function Attendance() {
   const { user } = useAuth()
@@ -187,8 +186,8 @@ export default function Attendance() {
                       <td className="hidden whitespace-nowrap px-4 py-2.5 text-neutral-600 md:table-cell">#{rollNo(user.centreName, s.id)}</td>
                       <td className="max-w-0 py-2.5 pl-3 pr-1 sm:max-w-none sm:px-4">
                         <div className="flex items-center gap-3">
-                          <span className="hidden h-8 w-8 shrink-0 items-center justify-center rounded-md border sm:flex border-neutral-200 bg-neutral-50 text-[11px] font-semibold text-neutral-600">
-                            {initials(s.name)}
+                          <span className="hidden sm:block">
+                            <Avatar name={s.name} />
                           </span>
                           <div className="min-w-0">
                             <p className="truncate font-semibold text-neutral-900">{s.name}</p>
@@ -296,7 +295,7 @@ function SaveBar({ changed, absent, unmarked, saving, canSave, onCancel, onSave 
   }, [])
 
   return (
-    <div className="fixed inset-x-0 bottom-0 z-20 border-t border-neutral-200 bg-white/95 backdrop-blur lg:left-56">
+    <div className="fixed inset-x-0 bottom-0 z-20 border-t border-neutral-200 bg-white/95 backdrop-blur lg:left-60">
       <div className="flex items-center justify-between gap-3 px-3 py-3 sm:px-5">
         <p className="flex min-w-0 items-center gap-2 text-xs text-neutral-600">
           <span className={`h-1.5 w-1.5 shrink-0 rounded-full ${changed ? 'bg-amber-500' : 'bg-emerald-600'}`} />

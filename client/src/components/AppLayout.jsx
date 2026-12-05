@@ -7,6 +7,7 @@ import { NavLink, Outlet, useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 import { BillingProvider } from '../context/BillingContext'
 import PlanBanner from './PlanBanner'
+import Avatar from './Avatar'
 import Icon from './icons'
 import { Loading } from './ui'
 
@@ -37,10 +38,11 @@ const BOTTOM_NAV = {
 
 const ROLE_LABEL = { ADMIN: 'Administrator', TEACHER: 'Teacher', PARENT: 'Parent' }
 
-export function Logo() {
+// light = white text, for the dark sidebar
+export function Logo({ light = false }) {
   return (
-    <span className="flex items-center gap-2 text-[15px] font-semibold tracking-tight text-neutral-900">
-      <span className="flex h-6 w-6 items-center justify-center rounded-md bg-brand-600">
+    <span className={`flex items-center gap-2 text-[15px] font-semibold tracking-tight ${light ? 'text-white' : 'text-neutral-900'}`}>
+      <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-brand-600 shadow-sm shadow-brand-600/40">
         <span className="h-2.5 w-2.5 rounded-[3px] border-2 border-white" />
       </span>
       CoachDesk
@@ -48,14 +50,6 @@ export function Logo() {
   )
 }
 
-// "Rajesh Kumar" -> "RK"
-const initials = (name) =>
-  name
-    .split(' ')
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((w) => w[0].toUpperCase())
-    .join('')
 
 function NavItem({ item, onNavigate }) {
   return (
@@ -64,12 +58,12 @@ function NavItem({ item, onNavigate }) {
       end={item.end}
       onClick={onNavigate}
       className={({ isActive }) =>
-        `flex items-center gap-2.5 rounded-md px-2.5 py-[7px] text-[13px] transition-colors ${
-          isActive ? 'bg-brand-50 font-medium text-brand-700' : 'text-neutral-600 hover:bg-neutral-50 hover:text-neutral-900'
+        `flex items-center gap-3 rounded-lg px-3 py-2 text-[13px] transition-colors ${
+          isActive ? 'bg-brand-600 font-medium text-white shadow-sm shadow-brand-950/40' : 'text-slate-300 hover:bg-white/5 hover:text-white'
         }`
       }
     >
-      <Icon name={item.icon} size={15} />
+      <Icon name={item.icon} size={16} />
       {item.label}
     </NavLink>
   )
@@ -81,20 +75,20 @@ function Sidebar({ onNavigate }) {
 
   return (
     <div className="flex h-full flex-col">
-      <div className="flex h-14 items-center border-b border-neutral-200 px-4">
-        <Logo />
+      <div className="flex h-16 items-center px-5">
+        <Logo light />
       </div>
 
       <nav className="flex-1 px-3 py-4">
-        <p className="mb-2 px-2.5 text-[10.5px] font-medium uppercase tracking-wider text-neutral-400">Menu</p>
-        <div className="space-y-0.5">
+        <p className="mb-2 px-3 text-[10.5px] font-semibold uppercase tracking-wider text-slate-500">Menu</p>
+        <div className="space-y-1">
           {NAV[user.role].map((item) => (
             <NavItem key={item.to} item={item} onNavigate={onNavigate} />
           ))}
         </div>
       </nav>
 
-      <div className="space-y-0.5 border-t border-neutral-200 px-3 py-3">
+      <div className="space-y-1 border-t border-white/10 px-3 py-3">
         {(BOTTOM_NAV[user.role] ?? []).map((item) => (
           <NavItem key={item.to} item={item} onNavigate={onNavigate} />
         ))}
@@ -103,9 +97,9 @@ function Sidebar({ onNavigate }) {
             logout()
             navigate('/login')
           }}
-          className="flex w-full items-center gap-2.5 rounded-md px-2.5 py-[7px] text-[13px] text-neutral-600 hover:bg-neutral-50 hover:text-neutral-900"
+          className="flex w-full items-center gap-3 rounded-lg px-3 py-2 text-[13px] text-slate-300 hover:bg-white/5 hover:text-white"
         >
-          <Icon name="logout" size={15} />
+          <Icon name="logout" size={16} />
           Log out
         </button>
       </div>
@@ -116,14 +110,14 @@ function Sidebar({ onNavigate }) {
 function TopBar({ onMenu }) {
   const { user } = useAuth()
   return (
-    <header className="sticky top-0 z-30 flex h-14 items-center justify-between gap-3 border-b border-neutral-200 bg-white/90 px-3 backdrop-blur sm:px-5">
+    <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-3 border-b border-neutral-200/80 bg-white/90 px-3 backdrop-blur sm:px-6">
       <div className="flex min-w-0 items-center gap-3">
         <button onClick={onMenu} className="-ml-1 rounded-md p-1.5 text-neutral-600 hover:bg-neutral-100 lg:hidden" aria-label="Open menu">
           <Icon name="menu" size={18} />
         </button>
-        <p className="truncate text-sm font-semibold text-neutral-900">{user.centreName}</p>
+        <p className="truncate text-[15px] font-semibold text-neutral-900">{user.centreName}</p>
         {user.centreCity && (
-          <span className="hidden rounded border border-neutral-200 bg-neutral-50 px-1.5 py-0.5 text-[11px] text-neutral-500 sm:inline">
+          <span className="hidden rounded-full bg-brand-50 px-2.5 py-0.5 text-[11px] font-medium text-brand-700 sm:inline">
             {user.centreCity}
           </span>
         )}
@@ -134,9 +128,7 @@ function TopBar({ onMenu }) {
           <p className="text-[13px] font-medium leading-tight text-neutral-900">{user.name}</p>
           <p className="text-[11px] leading-tight text-neutral-500">{ROLE_LABEL[user.role]}</p>
         </div>
-        <span className="flex h-8 w-8 items-center justify-center rounded-full bg-brand-600 text-[11px] font-semibold text-white">
-          {initials(user.name)}
-        </span>
+        <span className="rounded-full ring-2 ring-white"><Avatar name={user.name} size="lg" /></span>
       </div>
     </header>
   )
@@ -157,7 +149,7 @@ function Layout() {
   return (
     <div className="min-h-screen">
       {/* Desktop sidebar */}
-      <aside className="fixed inset-y-0 left-0 hidden w-56 border-r border-neutral-200 bg-white lg:block">
+      <aside className="fixed inset-y-0 left-0 hidden w-60 bg-brand-950 lg:block">
         <Sidebar />
       </aside>
 
@@ -165,16 +157,16 @@ function Layout() {
       {menuOpen && (
         <div className="fixed inset-0 z-40 lg:hidden">
           <div className="absolute inset-0 bg-neutral-900/30" onClick={() => setMenuOpen(false)} />
-          <aside className="absolute inset-y-0 left-0 w-64 bg-white">
+          <aside className="absolute inset-y-0 left-0 w-64 bg-brand-950">
             <Sidebar onNavigate={() => setMenuOpen(false)} />
           </aside>
         </div>
       )}
 
-      <div className="lg:pl-56">
+      <div className="lg:pl-60">
         <TopBar onMenu={() => setMenuOpen(true)} />
         <PlanBanner />
-        <main className="px-3 py-5 sm:px-5 lg:py-6">
+        <main className="px-3 py-5 sm:px-6 lg:py-7">
           <Suspense fallback={<Loading />}>
             <Outlet />
           </Suspense>
